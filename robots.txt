@@ -1,0 +1,6 @@
+# STAGING: crawling disallowed until the real domain is live.
+# Set "live": true in site.config.json and run scripts/rebrand.py --go-live to open it.
+User-agent: *
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml
