@@ -1,4 +1,29 @@
-/* Color-demo fork of styles.css. Tokens come from each scheme's theme.css. Do not use for the main site. */
+/* Color-demo fork of the live Campfire styles.css. Tokens come from each scheme's theme.css. Do not use for the main site. */
+:root{
+  --ink:#141210; --ink-rgb:20, 18, 16;
+  --surface:#211F1C; --surface-rgb:33, 31, 28; --surface2:#2D2A27;
+  --line:#3C3935; --line-hover:#534F49;
+  --text:#F4ECDD; --muted:#B1ABA0;
+  --accent:#F2A33A; --accent-rgb:242, 163, 58;
+  --accent-dim:#C68632; --accent-hover:#F4B45D;
+  --on-accent:#141210;
+  --highlight:#F2A33A;
+  --link:#F2A33A; --link-hover:#F4B45D;
+  --secondary:#C8412B; --secondary-rgb:200, 65, 43; /* coal — decorative only */
+  --text-rgb:244, 236, 221;
+  --grid-dot:var(--grid-dot);
+  --err:#E07A6E;
+  --r:18px; --wrap:1160px; --ease:cubic-bezier(.2,.7,.2,1);
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --plan-featured:linear-gradient(180deg, #3A2C18, var(--surface));
+  --tile-1:radial-gradient(circle at 20% 20%, rgba(242,163,58,.35), transparent 55%), linear-gradient(135deg, #2A2418, #12100E);
+  --tile-2:conic-gradient(from 200deg at 70% 30%, #5A2418, #141210, #8A5A18, #141210);
+  --tile-3:repeating-linear-gradient(115deg, #1C1A16 0 14px, #26221C 14px 28px);
+  --tile-4:radial-gradient(circle at 80% 80%, rgba(var(--secondary-rgb),.22), transparent 50%), linear-gradient(200deg, #2A2218, #12100E);
+  --tile-5:radial-gradient(circle at 30% 70%, rgba(242,163,58,.28), transparent 45%), radial-gradient(circle at 80% 20%, rgba(var(--secondary-rgb),.22), transparent 45%), #141210;
+  --tile-6:linear-gradient(160deg, #2A241C, #12100E 60%), radial-gradient(circle, rgba(244,236,221,.08) 1px, transparent 1px);
+}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(84px + var(--switcher-h, 0px));-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--text);font:400 1.0625rem/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -49,11 +74,11 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 
 /* Hero */
 .hero{position:relative;padding:clamp(3rem,8vw,6.5rem) 0 0;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 75% 20%,rgba(var(--accent-rgb),.13),transparent 70%),radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0) 0 0/28px 28px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 50% 48% at 78% 16%,rgba(var(--accent-rgb),.16),transparent 70%),radial-gradient(ellipse 35% 35% at 92% 8%,rgba(var(--secondary-rgb),.12),transparent 65%),radial-gradient(circle at 1px 1px,var(--grid-dot) 1px,transparent 0) 0 0/28px 28px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding-bottom:clamp(3rem,6vw,5rem)}
 .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font:600 .8rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(var(--secondary-rgb),.5);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(var(--secondary-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--secondary-rgb),0)}}
 h1{font-size:clamp(2.55rem,6.4vw,5.1rem);line-height:1.02;letter-spacing:-.04em;font-weight:800}
 h2{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.08;letter-spacing:-.035em;font-weight:800}
 h3{font-size:1.2rem;letter-spacing:-.015em;line-height:1.25}
@@ -131,7 +156,7 @@ h3{font-size:1.2rem;letter-spacing:-.015em;line-height:1.25}
 .t3::before{background:var(--tile-3)}
 .t4::before{background:var(--tile-4)}
 .t5::before{background:var(--tile-5)}
-.t6::before{background:var(--tile-6);background-size:var(--tile-bg-size, auto, 16px 16px)}
+.t6::before{background:var(--tile-6);background-size:auto,16px 16px}
 .t1,.t4{min-height:300px}
 
 .quotes{grid-template-columns:repeat(3,1fr)}

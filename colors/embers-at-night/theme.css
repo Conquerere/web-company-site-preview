@@ -1,0 +1,34 @@
+:root{
+  --ink: #11141B;
+  --ink-rgb: 17, 20, 27;
+  --surface: #1F2127;
+  --surface-rgb: 31, 33, 39;
+  --surface2: #2A2C30;
+  --line: #3A3B3E;
+  --line-hover: #515051;
+  --text: #F4ECDD;
+  --text-rgb: 244, 236, 221;
+  --muted: #B0ABA3;
+  --accent: #F2A33A;
+  --accent-rgb: 242, 163, 58;
+  --accent-dim: #C58634;
+  --accent-hover: #F4B45D;
+  --on-accent: #141210;
+  --highlight: #F2A33A;
+  --link: #F2A33A;
+  --link-hover: #F4B45D;
+  --secondary: #C8412B;
+  --secondary-rgb: 200, 65, 43;
+  --err: #E07A6E;
+  --grid-dot: rgba(244,236,221,.07);
+  --tile-1: radial-gradient(circle at 20% 20%, rgba(242,163,58,.32), transparent 55%), linear-gradient(135deg, #1E2430, #0E1016);
+  --tile-2: conic-gradient(from 200deg at 70% 30%, #3A1C18, #11141B, #8A5A18, #11141B);
+  --tile-3: repeating-linear-gradient(115deg, #161820 0 14px, #1E2228 14px 28px);
+  --tile-4: radial-gradient(circle at 80% 80%, rgba(200,65,43,.22), transparent 50%), linear-gradient(200deg, #1E2430, #0E1016);
+  --tile-5: radial-gradient(circle at 30% 70%, rgba(242,163,58,.26), transparent 45%), radial-gradient(circle at 80% 20%, rgba(30,50,80,.28), transparent 45%), #11141B;
+  --tile-6: linear-gradient(160deg, #1E2430, #0E1016 60%), radial-gradient(circle, rgba(244,236,221,.08) 1px, transparent 1px);
+  --plan-featured: linear-gradient(180deg, rgba(var(--accent-rgb), .14), var(--surface));
+}
+
+.plan.featured{background:linear-gradient(180deg, #2A2418, var(--surface))}
+.t6::before{background-size:auto, 16px 16px}

@@ -7,6 +7,7 @@
   --line: #3C3935;
   --line-hover: #534F49;
   --text: #F4ECDD;
+  --text-rgb: 244, 236, 221;
   --muted: #B1ABA0;
   --accent: #F2A33A;
   --accent-rgb: 242, 163, 58;
@@ -17,7 +18,9 @@
   --link: #F2A33A;
   --link-hover: #F4B45D;
   --secondary: #C8412B;
+  --secondary-rgb: 200, 65, 43;
   --err: #E07A6E;
+  --grid-dot: rgba(244,236,221,.07);
   --tile-1: radial-gradient(circle at 20% 20%, rgba(242,163,58,.35), transparent 55%), linear-gradient(135deg, #2A2418, #12100E);
   --tile-2: conic-gradient(from 200deg at 70% 30%, #5A2418, #141210, #8A5A18, #141210);
   --tile-3: repeating-linear-gradient(115deg, #1C1A16 0 14px, #26221C 14px 28px);
@@ -25,15 +28,7 @@
   --tile-5: radial-gradient(circle at 30% 70%, rgba(242,163,58,.28), transparent 45%), radial-gradient(circle at 80% 20%, rgba(200,65,43,.22), transparent 45%), #141210;
   --tile-6: linear-gradient(160deg, #2A241C, #12100E 60%), radial-gradient(circle, rgba(244,236,221,.08) 1px, transparent 1px);
   --plan-featured: linear-gradient(180deg, rgba(var(--accent-rgb), .14), var(--surface));
-  --tile-bg-size: auto, 16px 16px;
 }
 
-.hero-bg{
-  background:
-    radial-gradient(ellipse 50% 48% at 78% 16%, rgba(242,163,58,.16), transparent 70%),
-    radial-gradient(ellipse 35% 35% at 92% 8%, rgba(200,65,43,.12), transparent 65%),
-    radial-gradient(circle at 1px 1px, rgba(244,236,221,.07) 1px, transparent 0) 0 0/28px 28px;
-}
 .plan.featured{background:linear-gradient(180deg, #3A2C18, var(--surface))}
-.eyebrow .dot{box-shadow:0 0 0 0 rgba(200,65,43,.5)}
 .t6::before{background-size:auto, 16px 16px}

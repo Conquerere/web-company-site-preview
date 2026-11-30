@@ -6,12 +6,12 @@
 .scheme-demo .progress{top:var(--switcher-h)}
 .scheme-bar{
   position:fixed;top:0;left:0;right:0;z-index:80;height:var(--switcher-h);
-  display:flex;align-items:center;gap:.4rem;
+  display:flex;align-items:center;gap:.35rem;
   padding:0 .75rem;
   background:rgba(var(--ink-rgb),.94);
   border-bottom:1px solid var(--line);
   color:var(--muted);
-  font:600 .8rem/1 var(--font);
+  font:600 .78rem/1 var(--font);
   overflow-x:auto;-webkit-overflow-scrolling:touch;
   white-space:nowrap;
   scrollbar-width:thin;
@@ -19,7 +19,7 @@
 .scheme-bar a{
   flex:none;
   color:var(--text);
-  padding:.4rem .7rem;
+  padding:.35rem .65rem;
   border-radius:999px;
   border:1px solid transparent;
   text-decoration:none;
@@ -30,7 +30,7 @@
   background:var(--accent);
   border-color:var(--accent);
 }
-.scheme-bar-index{font-weight:800;margin-right:.25rem}
+.scheme-bar-index{font-weight:800;margin-right:.15rem}
 .scheme-bar-label{
   flex:none;
   text-transform:uppercase;
@@ -39,17 +39,30 @@
   margin-right:.15rem;
   color:var(--muted);
 }
+.scheme-bar-group{
+  flex:none;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-size:.62rem;
+  color:var(--muted);
+  margin:0 .1rem 0 .45rem;
+  padding-left:.65rem;
+  border-left:1px solid var(--line);
+}
+.scheme-bar-index + .scheme-bar-group{border-left:0;padding-left:0;margin-left:.2rem}
 @media (max-width:700px){
   :root{--switcher-h:52px}
   .scheme-bar{font-size:.75rem;padding:0 .5rem;gap:.25rem}
   .scheme-bar a{padding:.35rem .55rem}
-  .scheme-bar-label{display:none}
+  .scheme-bar-label,.scheme-bar-group{display:none}
 }
 
 /* Index gallery */
 .scheme-index{min-height:100vh;padding:calc(var(--switcher-h) + 2.5rem) 0 4rem;background:var(--ink);color:var(--text)}
 .scheme-index h1{font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.03em;margin:0 0 .75rem}
-.scheme-index .intro{color:var(--muted);max-width:38em;margin:0 0 2.25rem;font-size:1.1rem}
+.scheme-index .intro{color:var(--muted);max-width:40em;margin:0 0 2.25rem;font-size:1.1rem}
+.scheme-index h2{font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;font-weight:800;margin:2.5rem 0 1.1rem;color:var(--text)}
+.scheme-index h2:first-of-type{margin-top:.25rem}
 .scheme-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
 @media (max-width:900px){.scheme-cards{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.scheme-cards{grid-template-columns:1fr}}
@@ -60,7 +73,7 @@
   transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .25s;
 }
 .scheme-card:hover{transform:translateY(-3px);border-color:var(--card-accent, var(--line));box-shadow:0 16px 36px -20px #000}
-.scheme-card h2{font-size:1.25rem;letter-spacing:-.02em;margin:0}
+.scheme-card h2{font-size:1.25rem;letter-spacing:-.02em;margin:0;text-transform:none;font-weight:800}
 .scheme-card p{color:var(--muted);font-size:.95rem;margin:0;flex:1}
 .swatches{display:flex;flex-wrap:wrap;gap:.55rem}
 .swatch{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:4.2rem}
@@ -68,7 +81,6 @@
 .swatch span{font:500 .68rem/1.2 var(--mono);color:var(--muted);letter-spacing:0}
 .scheme-card .open{font-weight:700;font-size:.92rem}
 
-/* Header is offset by the switcher, so the mobile drawer must start below both. */
 @media (max-width:860px){
   .scheme-demo .nav{inset:calc(var(--switcher-h) + 68px) 0 0 0}
 }

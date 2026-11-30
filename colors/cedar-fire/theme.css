@@ -1,0 +1,37 @@
+:root{
+  --ink: #1B1512;
+  --ink-rgb: 27, 21, 18;
+  --surface: #28221E;
+  --surface-rgb: 40, 34, 30;
+  --surface2: #332D28;
+  --line: #423C37;
+  --line-hover: #58514B;
+  --text: #F4ECDD;
+  --text-rgb: 244, 236, 221;
+  --muted: #B3ACA0;
+  --accent: #F2A33A;
+  --accent-rgb: 242, 163, 58;
+  --accent-dim: #C78732;
+  --accent-hover: #F4B45D;
+  --on-accent: #141210;
+  --highlight: #F2A33A;
+  --link: #788B6F;
+  --link-hover: #89987D;
+  --secondary: #4F6B4A;
+  --secondary-rgb: 79, 107, 74;
+  --err: #E07A6E;
+  --grid-dot: rgba(244,236,221,.07);
+  --tile-1: radial-gradient(circle at 20% 20%, rgba(242,163,58,.32), transparent 55%), linear-gradient(135deg, #2A2418, #14110E);
+  --tile-2: conic-gradient(from 200deg at 70% 30%, #2A3A24, #1B1512, #8A5A18, #1B1512);
+  --tile-3: repeating-linear-gradient(115deg, #201C18 0 14px, #2A241E 14px 28px);
+  --tile-4: radial-gradient(circle at 80% 80%, rgba(79,107,74,.28), transparent 50%), linear-gradient(200deg, #2A2418, #14110E);
+  --tile-5: radial-gradient(circle at 30% 70%, rgba(242,163,58,.26), transparent 45%), radial-gradient(circle at 80% 20%, rgba(79,107,74,.28), transparent 45%), #1B1512;
+  --tile-6: linear-gradient(160deg, #2A241C, #14110E 60%), radial-gradient(circle, rgba(244,236,221,.08) 1px, transparent 1px);
+  --plan-featured: linear-gradient(180deg, rgba(var(--accent-rgb), .14), var(--surface));
+}
+
+.ico{background:rgba(79,107,74,.14);border-color:rgba(79,107,74,.32)}
+.ico svg{stroke:var(--secondary)}
+.card:hover .ico{background:rgba(79,107,74,.24)}
+.plan.featured{background:linear-gradient(180deg, #2A2418, var(--surface))}
+.t6::before{background-size:auto, 16px 16px}
