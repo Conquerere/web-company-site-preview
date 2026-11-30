@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color scheme demos | Web Studio</title>
+<meta name="description" content="Homepage-only color scheme demos for the Web Studio staging site. Not the live site.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#161513">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicons/basalt-ember.svg" type="image/svg+xml">
+<link rel="stylesheet" href="switcher.css">
+<style>
+
+:root{
+  --ink:#161513;
+  --ink-rgb:22, 21, 19;
+  --surface:#221F1C;
+  --surface-rgb:34, 31, 28;
+  --surface2:#2C2925;
+  --line:#3C3935;
+  --line-hover:#534F49;
+  --text:#F4ECDD;
+  --muted:#B1ABA0;
+  --accent:#E07A3A;
+  --accent-rgb:224, 122, 58;
+  --on-accent:#141210;
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --switcher-h:48px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(100% - 2.5rem, 1100px);margin-inline:auto}
+.back{display:inline-block;margin-bottom:1.25rem;color:var(--muted);font-weight:600}
+.back:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<nav class="scheme-bar" aria-label="Color scheme demos">
+  <span class="scheme-bar-label">Schemes</span>
+  <a class="scheme-bar-index" href="." aria-current="page">All schemes</a>
+  <a href="basalt-ember/">Basalt &amp; Ember</a>
+  <a href="forge/">Forge</a>
+  <a href="wildfire-dusk/">Wildfire Dusk</a>
+  <a href="river-basalt/">River Basalt</a>
+  <a href="campfire/">Campfire</a>
+  <a href="ironwood/">Ironwood</a>
+</nav>
+
+<main class="scheme-index">
+  <div class="wrap">
+    <a class="back" href="../">← Back to the site preview</a>
+    <h1>Color scheme demos</h1>
+    <p class="intro">Each demo is the current homepage with only the colors changed. Use the bar at the top to jump between schemes. These pages are staging previews and are not indexed.</p>
+    <div class="scheme-cards">
+      <a class="scheme-card" href="basalt-ember/" style="--card-accent:#FF6A2B">
+  <h2>Basalt &amp; Ember</h2>
+  <div class="swatches"><span class="swatch"><i style="background:#2A2D31"></i><span>#2A2D31</span></span><span class="swatch"><i style="background:#FF6A2B"></i><span>#FF6A2B</span></span><span class="swatch"><i style="background:#E7E3DC"></i><span>#E7E3DC</span></span></div>
+  <p>Dark river stone with a sharp ember accent — the original option 5.</p>
+  <span class="open">Open demo →</span>
+</a><a class="scheme-card" href="forge/" style="--card-accent:#FF7A1A">
+  <h2>Forge</h2>
+  <div class="swatches"><span class="swatch"><i style="background:#1E2023"></i><span>#1E2023</span></span><span class="swatch"><i style="background:#FF7A1A"></i><span>#FF7A1A</span></span><span class="swatch"><i style="background:#EDEAE4"></i><span>#EDEAE4</span></span><span class="swatch"><i style="background:#FFC23D"></i><span>#FFC23D</span></span></div>
+  <p>The boldest take — graphite, molten orange, and a hot-gold glow.</p>
+  <span class="open">Open demo →</span>
+</a><a class="scheme-card" href="wildfire-dusk/" style="--card-accent:#D9572B">
+  <h2>Wildfire Dusk</h2>
+  <div class="swatches"><span class="swatch"><i style="background:#241E1B"></i><span>#241E1B</span></span><span class="swatch"><i style="background:#D9572B"></i><span>#D9572B</span></span><span class="swatch"><i style="background:#F1E6D8"></i><span>#F1E6D8</span></span><span class="swatch"><i style="background:#C98B7A"></i><span>#C98B7A</span></span></div>
+  <p>Softer and more sunset than flame — charcoal-brown, sienna, and smoky rose.</p>
+  <span class="open">Open demo →</span>
+</a><a class="scheme-card" href="river-basalt/" style="--card-accent:#FF6A2B">
+  <h2>River Basalt</h2>
+  <div class="swatches"><span class="swatch"><i style="background:#26303A"></i><span>#26303A</span></span><span class="swatch"><i style="background:#FF6A2B"></i><span>#FF6A2B</span></span><span class="swatch"><i style="background:#E7E3DC"></i><span>#E7E3DC</span></span><span class="swatch"><i style="background:#3E8E8A"></i><span>#3E8E8A</span></span></div>
+  <p>Cool blue-slate that makes the ember pop, with river teal on links.</p>
+  <span class="open">Open demo →</span>
+</a><a class="scheme-card" href="campfire/" style="--card-accent:#F2A33A">
+  <h2>Campfire</h2>
+  <div class="swatches"><span class="swatch"><i style="background:#141210"></i><span>#141210</span></span><span class="swatch"><i style="background:#F2A33A"></i><span>#F2A33A</span></span><span class="swatch"><i style="background:#F4ECDD"></i><span>#F4ECDD</span></span><span class="swatch"><i style="background:#C8412B"></i><span>#C8412B</span></span></div>
+  <p>Cozy and inviting — near-black, amber flame, and a coal-red ember.</p>
+  <span class="open">Open demo →</span>
+</a><a class="scheme-card" href="ironwood/" style="--card-accent:#B5502A">
+  <h2>Ironwood</h2>
+  <div class="swatches"><span class="swatch"><i style="background:#ECE7DF"></i><span>#ECE7DF</span></span><span class="swatch"><i style="background:#B5502A"></i><span>#B5502A</span></span><span class="swatch"><i style="background:#2A2D31"></i><span>#2A2D31</span></span><span class="swatch"><i style="background:#5E6B4E"></i><span>#5E6B4E</span></span></div>
+  <p>A light-mode cousin — warm stone, rust, and moss. Calm and earthy.</p>
+  <span class="open">Open demo →</span>
+</a>
+    </div>
+  </div>
+</main>
+<script src="switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+:root{
+  --ink: #2A2D31;
+  --ink-rgb: 42, 45, 49;
+  --surface: #35383B;
+  --surface-rgb: 53, 56, 59;
+  --surface2: #3F4144;
+  --line: #4C4E50;
+  --line-hover: #5F6061;
+  --text: #E7E3DC;
+  --muted: #A8A39B;
+  --accent: #FF6A2B;
+  --accent-rgb: 255, 106, 43;
+  --accent-dim: #D45E2C;
+  --accent-hover: #FF8551;
+  --on-accent: #141210;
+  --highlight: #FF6A2B;
+  --link: #FF6A2B;
+  --link-hover: #FF8551;
+  --secondary: #E7E3DC;
+  --err: #FF6B5B;
+  --tile-1: radial-gradient(circle at 20% 20%, rgba(255,106,43,.35), transparent 55%), linear-gradient(135deg, #3A3E44, #1F2226);
+  --tile-2: conic-gradient(from 200deg at 70% 30%, #4A3328, #2A2D31, #5A3A28, #2A2D31);
+  --tile-3: repeating-linear-gradient(115deg, #2E3236 0 14px, #3A3E42 14px 28px);
+  --tile-4: radial-gradient(circle at 80% 80%, rgba(231,227,220,.14), transparent 50%), linear-gradient(200deg, #3A322C, #1F2226);
+  --tile-5: radial-gradient(circle at 30% 70%, rgba(255,106,43,.28), transparent 45%), radial-gradient(circle at 80% 20%, rgba(160,160,170,.18), transparent 45%), #2A2D31;
+  --tile-6: linear-gradient(160deg, #3A4046, #1F2226 60%), radial-gradient(circle, rgba(255,255,255,.07) 1px, transparent 1px);
+  --plan-featured: linear-gradient(180deg, rgba(var(--accent-rgb), .14), var(--surface));
+  --tile-bg-size: auto, 16px 16px;
+}
+
+.hero-bg{
+  background:
+    radial-gradient(ellipse 60% 50% at 75% 20%, rgba(var(--accent-rgb), .16), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(231,227,220,.08) 1px, transparent 0) 0 0/28px 28px;
+}
+.plan.featured{background:linear-gradient(180deg, #3F322C, var(--surface))}
+.t6::before{background-size:auto, 16px 16px}

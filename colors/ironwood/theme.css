@@ -1,0 +1,44 @@
+:root{
+  --ink: #ECE7DF;
+  --ink-rgb: 236, 231, 223;
+  --surface: #F5F2ED;
+  --surface-rgb: 245, 242, 237;
+  --surface2: #FBF9F6;
+  --line: #CDC9C3;
+  --line-hover: #B4AFA8;
+  --text: #2A2D31;
+  --muted: #5C564E;
+  --accent: #B5502A;
+  --accent-rgb: 181, 80, 42;
+  --accent-dim: #9A4524;
+  --accent-hover: #9A4524;
+  --on-accent: #FFFFFF;
+  --highlight: #B5502A;
+  --link: #5E6B4E;
+  --link-hover: #4A553E;
+  --secondary: #5E6B4E;
+  --err: #B42318;
+  --tile-1: radial-gradient(circle at 20% 20%, rgba(181,80,42,.22), transparent 55%), linear-gradient(135deg, #E6D8C8, #D8D2C6);
+  --tile-2: conic-gradient(from 200deg at 70% 30%, #C9B8A0, #ECE7DF, #A8B098, #ECE7DF);
+  --tile-3: repeating-linear-gradient(115deg, #E4DFD6 0 14px, #EBE6DE 14px 28px);
+  --tile-4: radial-gradient(circle at 80% 80%, rgba(94,107,78,.18), transparent 50%), linear-gradient(200deg, #E4D8C8, #DDD7CD);
+  --tile-5: radial-gradient(circle at 30% 70%, rgba(181,80,42,.18), transparent 45%), radial-gradient(circle at 80% 20%, rgba(94,107,78,.16), transparent 45%), #E6E0D6;
+  --tile-6: linear-gradient(160deg, #E4DDD2, #ECE7DF 60%), radial-gradient(circle, rgba(42,45,49,.10) 1px, transparent 1px);
+  --plan-featured: linear-gradient(180deg, rgba(var(--accent-rgb), .14), var(--surface));
+  --tile-bg-size: auto, 16px 16px;
+}
+
+.hero-bg{
+  background:
+    radial-gradient(ellipse 60% 50% at 75% 20%, rgba(181,80,42,.10), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 90% 0%, rgba(94,107,78,.08), transparent 65%),
+    radial-gradient(circle at 1px 1px, rgba(42,45,49,.08) 1px, transparent 0) 0 0/28px 28px;
+}
+.ico{background:rgba(94,107,78,.10);border-color:rgba(94,107,78,.28)}
+.ico svg{stroke:var(--secondary)}
+.card:hover .ico{background:rgba(94,107,78,.18)}
+.plan.featured{background:linear-gradient(180deg, #F3E6DC, var(--surface))}
+.tile .tag{background:rgba(236,231,223,.85)}
+.site-header::before{background:rgba(var(--ink-rgb), .82)}
+.site-header.scrolled::before{background:rgba(var(--ink-rgb), .94)}
+.t6::before{background-size:auto, 16px 16px}
