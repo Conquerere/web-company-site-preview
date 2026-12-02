@@ -122,6 +122,7 @@
       var sq = quote(suggest.items);
       hint = 'The ' + suggest.name + ' bundle saves ' + money(sq.save) + ' over 12 months versus buying those items separately.';
     }
+    if (q.included && q.included.length) hint += (hint ? ' ' : '') + 'Already included in your SEO & Maintenance plan at no extra charge: ' + q.included.join(', ') + '.';
     out.hint.textContent = hint;
     if (out.apply) {
       out.apply.hidden = !suggest;

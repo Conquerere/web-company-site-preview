@@ -2,6 +2,10 @@
    scripts/test_builder.js. Rules (docs/services/SERVICES-CATALOG.md §6):
    - A selection that contains a named bundle is priced as bundle + extras at
      list. SEO setup stays waived. No combo discount on top.
+   - Every SEO & Maintenance plan includes its care plan, so standalone care
+     items are dropped from the price when an SEO plan is selected. Local Growth,
+     Local Dominate and National Reach also include their site build, so Basic /
+     Plus are dropped too (12-month term).
    - Otherwise, a local SEO plan adds SEO setup at list; National Reach adds National Reach setup at list.
    - 2+ service lines on a 12-month term -> 5% off monthly items only
      (rounded on the monthly total). Does not stack with a named bundle.
@@ -16,6 +20,18 @@
   }
   function quote(P, ids, opts) {
     opts = opts || {};
+    // Items already covered by the chosen SEO & Maintenance plan cost nothing extra.
+    var plans = ids.filter(function (id) { return P.items[id] && P.items[id].careIncluded; });
+    var siteIn = plans.some(function (id) { return P.items[id].siteIncluded; });
+    var included = [];
+    if (plans.length) {
+      ids = ids.filter(function (id) {
+        var it = P.items[id]; if (!it) return true;
+        var drop = it.careFor === 'site-only' || (siteIn && (id === 'WEB-BASIC' || id === 'WEB-PLUS'));
+        if (drop) included.push(it.name);
+        return !drop;
+      });
+    }
     var once = 0, monthly = 0, lines = {}, names = [];
     ids.forEach(function (id) {
       var it = P.items[id]; if (!it) return;
@@ -28,7 +44,7 @@
     var setup = hasSeo ? P.items[setupId].oneTime : 0;
     var nLines = Object.keys(lines).length;
     var listOnce = once + setup, listMonthly = monthly, listYear = listOnce + listMonthly * 12;
-    var r = { ids: ids, names: names, lines: nLines, listOnce: listOnce, listMonthly: listMonthly, listYear: listYear, deal: '', bundle: null, extras: [] };
+    var r = { ids: ids, included: included,  names: names, lines: nLines, listOnce: listOnce, listMonthly: listMonthly, listYear: listYear, deal: '', bundle: null, extras: [] };
     var contained = containedBundles(P, ids);
     if (contained.length) {
       var best = null, bestYear = Infinity;
