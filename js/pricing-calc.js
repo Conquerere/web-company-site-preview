@@ -2,7 +2,7 @@
    scripts/test_builder.js. Rules (docs/services/SERVICES-CATALOG.md §6):
    - A selection that contains a named bundle is priced as bundle + extras at
      list. SEO setup stays waived. No combo discount on top.
-   - Otherwise, any SEO plan adds the one-time SEO setup at list.
+   - Otherwise, a local SEO plan adds SEO setup at list; Global Expansion adds Global Expansion setup at list.
    - 2+ service lines on a 12-month term -> 5% off monthly items only
      (rounded on the monthly total). Does not stack with a named bundle.
    - Annual prepay (opts.prepay) is 10% off monthly in total, combo included.
@@ -21,8 +21,11 @@
       var it = P.items[id]; if (!it) return;
       once += it.oneTime || 0; monthly += it.monthly || 0; lines[it.line] = true; names.push(it.name);
     });
-    var hasSeo = ids.some(function (id) { return /^SEO-(FOUND|GROW|DOM)$/.test(id); });
-    var setup = hasSeo ? P.items['SEO-SETUP'].oneTime : 0;
+    var setupId = null;
+    if (ids.indexOf('SEO-GLOBAL') !== -1) setupId = 'SEO-GLOBAL-SETUP';
+    else if (ids.some(function (id) { return id === 'SEO-BASICS' || id === 'SEO-GROW' || id === 'SEO-DOM'; })) setupId = 'SEO-SETUP';
+    var hasSeo = !!setupId;
+    var setup = hasSeo ? P.items[setupId].oneTime : 0;
     var nLines = Object.keys(lines).length;
     var listOnce = once + setup, listMonthly = monthly, listYear = listOnce + listMonthly * 12;
     var r = { ids: ids, names: names, lines: nLines, listOnce: listOnce, listMonthly: listMonthly, listYear: listYear, deal: '', bundle: null, extras: [] };
@@ -47,7 +50,7 @@
         ? best.b.name + ' bundle + extras at list (12-month term)'
         : best.b.name + ' bundle (12-month term)';
     } else {
-      if (hasSeo) names.push(P.items['SEO-SETUP'].name);
+      if (hasSeo) names.push(P.items[setupId].name);
       r.once = listOnce;
       var off = 0;
       if (nLines >= P.mixMatch.lines) off = P.mixMatch.monthlyPct;

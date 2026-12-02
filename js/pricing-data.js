@@ -1,23 +1,26 @@
-/* DRAFT pricing data for the pricing page + package builder.
+/* Pricing data for the pricing page + package builder.
    Source of truth: docs/services/SERVICES-CATALOG.md, Section 5 (item_id, list_usd)
-   and Section 6 (bundles). ALL PRICES ARE DRAFT pending Elijah's approval.
+   and Section 6 (bundles). Approved by Elijah Roy on 2026-12-01 (t35u, t36u).
    Floors and negotiation limits are internal and intentionally NOT in this file.
    Prices exclude applicable Washington sales tax. */
 window.PRICING = {
   currency: "USD",
   items: {
-    "WEB-START":     { name: "Starter website",       desc: "Up to 5 pages", line: "web", oneTime: 1500 },
-    "WEB-BIZ":       { name: "Business website",      desc: "Up to 10 pages, blog, service pages", line: "web", oneTime: 3200 },
-    "WEB-PRO":       { name: "Pro website",           desc: "Up to 20 pages, 5 pages of copywriting", line: "web", oneTime: 5500 },
+    "WEB-SIMPLE":    { name: "Simple Site",           desc: "1–5 pages, about 7 business days", line: "web", oneTime: 725 },
+    "WEB-PLUS":      { name: "Site Plus",             desc: "Up to 10 pages, blog, service pages", line: "web", oneTime: 1695 },
+    "WEB-PRO":       { name: "Pro Site",              desc: "Up to 25 pages, booking included", line: "web", oneTime: 3995 },
+    "WEB-SHOP":      { name: "Online Store",          desc: "Up to 8 pages + up to 50 products, payments set up", line: "web", oneTime: 3500 },
     "WEB-LOGO":      { name: "Logo & brand kit",      desc: "Colors, fonts, 2 logo concepts", line: "web", oneTime: 350 },
     "WEB-BOOK":      { name: "Online booking",        desc: "Third-party scheduler, set up", line: "web", oneTime: 400 },
-    "WEB-ECOM":      { name: "Online store",          desc: "Up to 25 products, payments set up", line: "web", oneTime: 1200 },
-    "WEB-CARE":      { name: "Care plan",             desc: "Hosting, SSL, backups, updates, 30 min edits/mo", line: "web", monthly: 79 },
-    "WEB-CARE-PLUS": { name: "Care plan Plus",        desc: "Everything in Care + 2 hrs edits/mo + traffic summary", line: "web", monthly: 149 },
-    "SEO-SETUP":     { name: "SEO setup",             desc: "GBP setup/cleanup, Analytics, Search Console, citations", line: "seo", oneTime: 350 },
-    "SEO-FOUND":     { name: "SEO Foundation",        desc: "Local SEO basics, 1 new page/mo, 10 tracked keywords", line: "seo", monthly: 495 },
-    "SEO-GROW":      { name: "SEO Growth",            desc: "2 new pages/mo, local links, 25 keywords, monthly call", line: "seo", monthly: 895 },
-    "SEO-DOM":       { name: "SEO Dominate",          desc: "4 new pages/mo, 50 keywords, competitor monitoring", line: "seo", monthly: 1495 },
+    "CARE-LITE":     { name: "Care Lite",             desc: "Hosting, SSL, backups, updates, uptime checks", line: "web", monthly: 39 },
+    "WEB-CARE":      { name: "Care plan",             desc: "Everything in Care Lite + 3 small edits/mo", line: "web", monthly: 79 },
+    "WEB-CARE-PLUS": { name: "Care plan Plus",        desc: "Unlimited small edits, 2 GBP posts/mo, traffic summary", line: "web", monthly: 149 },
+    "SEO-SETUP":     { name: "SEO setup",             desc: "GBP setup/cleanup, Analytics, Search Console, citations", line: "seo", oneTime: 300 },
+    "SEO-GLOBAL-SETUP": { name: "Global Expansion setup", desc: "Hreflang plan, multi-region keyword research, technical international audit", line: "seo", oneTime: 1500 },
+    "SEO-BASICS":    { name: "Local Basics",          desc: "Local SEO foundation, no new pages, 10 tracked keywords", line: "seo", monthly: 345 },
+    "SEO-GROW":      { name: "Local Growth",          desc: "2 new pages/mo, local links, 25 keywords, monthly call", line: "seo", monthly: 795 },
+    "SEO-DOM":       { name: "Local Dominate",        desc: "4 new pages/mo, 50 keywords, competitor monitoring", line: "seo", monthly: 1495 },
+    "SEO-GLOBAL":    { name: "Global Expansion",      desc: "National + up to 2 added markets, hreflang, content at scale", line: "seo", monthly: 2995 },
     "QR-KIT-S":      { name: "Review Starter Kit",    desc: "QR setup + 1 counter stand + 10 NFC/QR cards", line: "qr", oneTime: 249 },
     "QR-KIT-C":      { name: "Review Counter Kit",    desc: "QR setup + 3 stands + 25 cards + 25 stickers", line: "qr", oneTime: 499 },
     "QR-MGMT-ESS":   { name: "Review mgmt Essentials", desc: "Monitoring, alerts, up to 10 drafted replies/mo", line: "qr", monthly: 59 },
@@ -26,26 +29,31 @@ window.PRICING = {
   // Builder groups. type "one" = pick one (radio), "many" = add-ons (checkboxes)
   groups: [
     { line: "web", title: "Website", note: "one-time build", parts: [
-      { label: "Build", type: "one", name: "web-build", items: ["WEB-START", "WEB-BIZ", "WEB-PRO"] },
-      { label: "Add-ons", type: "many", name: "web-addon", items: ["WEB-LOGO", "WEB-BOOK", "WEB-ECOM"] },
-      { label: "Care plan", type: "one", name: "web-care", items: ["WEB-CARE", "WEB-CARE-PLUS"] }
+      { label: "Build", type: "one", name: "web-build", items: ["WEB-SIMPLE", "WEB-PLUS", "WEB-PRO", "WEB-SHOP"] },
+      { label: "Add-ons", type: "many", name: "web-addon", items: ["WEB-LOGO", "WEB-BOOK"] },
+      { label: "Care plan", type: "one", name: "web-care", items: ["CARE-LITE", "WEB-CARE", "WEB-CARE-PLUS"] }
     ]},
     { line: "seo", title: "SEO", note: "monthly subscription", parts: [
-      { label: "Plan", type: "one", name: "seo-plan", items: ["SEO-FOUND", "SEO-GROW", "SEO-DOM"], autoAdd: "SEO-SETUP" }
+      { label: "Plan", type: "one", name: "seo-plan", items: ["SEO-BASICS", "SEO-GROW", "SEO-DOM", "SEO-GLOBAL"],
+        autoAdd: "SEO-SETUP", autoAddByItem: { "SEO-GLOBAL": "SEO-GLOBAL-SETUP" } }
     ]},
     { line: "qr", title: "Google review QR", note: "kit + optional management", parts: [
       { label: "Kit", type: "one", name: "qr-kit", items: ["QR-KIT-S", "QR-KIT-C"] },
       { label: "Management", type: "one", name: "qr-mgmt", items: ["QR-MGMT-ESS", "QR-MGMT-PLUS"] }
     ]}
   ],
-  // Section 6 bundles (12-month term). SEO setup is waived inside every bundle.
+  // Section 6 bundles (12-month term). The matching SEO setup is waived inside every bundle.
   bundles: [
-    { id: "BUNDLE-LAUNCH",   name: "Launch",   oneTime: 1699, monthly: 569,
-      items: ["WEB-START", "QR-KIT-S", "WEB-CARE", "SEO-FOUND", "QR-MGMT-ESS"] },
-    { id: "BUNDLE-GROW",     name: "Grow",     oneTime: 3399, monthly: 949,
-      items: ["WEB-BIZ", "QR-KIT-C", "WEB-CARE", "SEO-GROW", "QR-MGMT-PLUS"] },
-    { id: "BUNDLE-DOMINATE", name: "Dominate", oneTime: 5799, monthly: 1449,
-      items: ["WEB-PRO", "WEB-LOGO", "WEB-BOOK", "QR-KIT-C", "WEB-CARE-PLUS", "SEO-DOM", "QR-MGMT-PLUS"] }
+    { id: "BUNDLE-LAUNCH",   name: "Launch",   oneTime: 925,  monthly: 393,
+      items: ["WEB-SIMPLE", "QR-KIT-S", "CARE-LITE", "SEO-BASICS", "QR-MGMT-ESS"] },
+    { id: "BUNDLE-GROW",     name: "Grow",     oneTime: 2049, monthly: 865,
+      items: ["WEB-PLUS", "QR-KIT-C", "WEB-CARE", "SEO-GROW", "QR-MGMT-PLUS"] },
+    { id: "BUNDLE-DOMINATE", name: "Dominate", oneTime: 4499, monthly: 1464,
+      items: ["WEB-PRO", "WEB-LOGO", "QR-KIT-C", "WEB-CARE-PLUS", "SEO-DOM", "QR-MGMT-PLUS"] },
+    { id: "BUNDLE-STOREFRONT", name: "Storefront", oneTime: 3599, monthly: 494,
+      items: ["WEB-SHOP", "QR-KIT-S", "WEB-CARE-PLUS", "SEO-BASICS", "QR-MGMT-ESS"] },
+    { id: "BUNDLE-EXPAND",  name: "Expand",   oneTime: 4499, monthly: 2703,
+      items: ["WEB-PRO", "WEB-LOGO", "QR-KIT-C", "WEB-CARE-PLUS", "SEO-GLOBAL", "QR-MGMT-PLUS"] }
   ],
   // Mix & match: any 2 service lines on a 12-month term = 5% off the monthly items
   mixMatch: { lines: 2, monthlyPct: 0.05 }

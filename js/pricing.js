@@ -52,9 +52,20 @@
         html += opt(part.type === 'one' ? 'radio' : 'checkbox', part.name, 'opt-' + id, id, it.name, it.desc, priceLabel(it), false);
       });
       html += '</div>';
-      if (part.autoAdd) {
-        var a = P.items[part.autoAdd];
-        html += '<p class="fine">Any SEO plan includes a one-time ' + a.name + ' (' + money(a.oneTime) + '), waived in bundles.</p>';
+      if (part.autoAdd || part.autoAddByItem) {
+        var bits = [];
+        if (part.autoAdd) {
+          var a = P.items[part.autoAdd];
+          bits.push('Local SEO plans include a one-time ' + a.name + ' (' + money(a.oneTime) + ')');
+        }
+        if (part.autoAddByItem) {
+          Object.keys(part.autoAddByItem).forEach(function (planId) {
+            var s = P.items[part.autoAddByItem[planId]];
+            var plan = P.items[planId];
+            bits.push((plan ? plan.name : planId) + ' includes a one-time ' + s.name + ' (' + money(s.oneTime) + ')');
+          });
+        }
+        html += '<p class="fine">' + bits.join('. ') + '. Setup is waived in bundles.</p>';
       }
     });
     box.insertAdjacentHTML('beforeend', html);
