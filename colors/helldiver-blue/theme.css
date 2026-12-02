@@ -1,0 +1,27 @@
+/* Helldiver Blue: white, gold, and blue. Deep navy base. Demo only. */
+:root{
+  --ink:#0B2A5B; --ink-rgb:11, 42, 91;
+  --surface:#0E3370; --surface-rgb:14, 51, 112; --surface2:#123A75;
+  --line:#2A4F8C; --line-hover:#3D68B0;
+  --text:#FFFFFF; --text-rgb:255, 255, 255; --muted:#B8C9E8;
+  --accent:#F2C230; --accent-rgb:242, 194, 48;
+  --accent-dim:#C9A227; --accent-hover:#F5D000;
+  --on-accent:#0B2A5B;
+  --highlight:#F2C230; --hazard:#FFE710; --hazard-dark:#0B2A5B;
+  --err:#FF8A80;
+  --grid-dot:rgba(242,194,48,.14);
+  --link:#F2C230; --link-hover:#FFE710;
+  --secondary:#8CB8FF; --secondary-rgb:140, 184, 255;
+  --signal:#8CB8FF; --signal-rgb:140, 184, 255;
+  --hl-from:#F2C230; --hl-to:#FFE710;
+  --bar-bg:#0B2A5B; --bar-btn:#0E3370; --bar-text:#FFFFFF;
+  --font:"Barlow", ui-sans-serif, system-ui, sans-serif;
+  --mono:"Rajdhani", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --plan-featured:var(--surface2);
+  --tile-1:repeating-linear-gradient(-45deg, #0E3370 0 10px, #123A75 10px 20px);
+  --tile-2:linear-gradient(135deg, #1E4FA8, #0B2A5B);
+  --tile-3:repeating-linear-gradient(115deg, #0B2A5B 0 14px, #123A75 14px 28px);
+  --tile-4:radial-gradient(circle at 80% 80%, rgba(140,184,255,.28), transparent 50%), #0B2A5B;
+  --tile-5:radial-gradient(circle at 30% 70%, rgba(242,194,48,.22), transparent 45%), #0B2A5B;
+  --tile-6:linear-gradient(160deg, #123A75, #0B2A5B);
+}
