@@ -13,6 +13,7 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
 .crumbs{margin-bottom:1.5rem;font:600 .8rem var(--mono);letter-spacing:.06em;color:var(--muted)}
 .crumbs ol{display:flex;flex-wrap:wrap;gap:.5rem}
 .crumbs li+li::before{content:"/";margin-right:.5rem;opacity:.5}
+.crumbs a{display:inline-block;padding:.3rem 0}
 .crumbs a:hover{color:var(--link)}
 .crumbs [aria-current]{color:var(--text)}
 .pill-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
@@ -27,6 +28,7 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
 .svc-card p{color:var(--muted)}
 .svc-card .from{font:700 .85rem var(--mono);color:var(--accent);letter-spacing:.04em}
 .svc-card .btn{margin-top:auto;align-self:flex-start}
+.prose{max-width:72ch}
 .prose p{color:var(--muted);margin-top:1rem}
 .prose p:first-child{margin-top:0}
 .prose h3{margin-top:1.75rem}

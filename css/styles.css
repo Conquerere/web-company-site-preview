@@ -286,6 +286,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}
   .js .reveal{opacity:1;transform:none}
   .track{animation:none;flex-wrap:wrap;width:auto;padding-inline:1.25rem}
+  .track{gap:.6rem 1.75rem;justify-content:center}
+  .track span:nth-child(n+8){display:none}
+  .track span::before{margin-right:.6rem}
   .js .setup-meter i{animation:none;transform:scaleX(1)}
   .js .checks li::before{animation:none;border-color:var(--accent);background:var(--accent)}
   .js .checks li::after{animation:none;transform:rotate(45deg) scale(1)}
@@ -364,6 +367,9 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
 .sec-head:last-child{margin-bottom:0}
 
 /* Legal links in the footer copyright row */
+.foot .fine a{display:inline-block;padding:.2rem 0}
+/* Larger hit area for inline text links (WCAG 2.5.8), no layout shift */
+:where(main a:not(.btn), .foot-legal a){padding-block:.2rem}
 .foot-legal a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;margin:0 .15rem}
 .foot-legal a:hover{color:var(--link);text-decoration-thickness:2px}
 .foot-sep{margin:0 .15rem;opacity:.6}
