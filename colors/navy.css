@@ -1,0 +1,72 @@
+/* Palette-only overrides for Navy demos. Keeps Inland Signal layout,
+   type, radii, and motion — no tactical/construction styling.
+   Retints frosted panels and the hero sweep; sticky bar is navy with
+   a gold outline (no gold fill at the bottom edge). */
+
+.navy .card,
+.navy .hero .card,
+.navy .checklist{
+  background:
+    linear-gradient(rgba(var(--panel), .88), rgba(var(--panel), .88)) padding-box,
+    linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05)) border-box;
+  background-origin:border-box;
+  background-clip:padding-box, border-box;
+}
+.navy .plan.featured{
+  background:
+    linear-gradient(180deg, rgba(var(--accent-rgb),.16), rgba(var(--panel), .88)) padding-box,
+    linear-gradient(180deg, rgba(var(--accent-rgb),.45), rgba(255,255,255,.06)) border-box;
+  background-origin:border-box;
+  background-clip:padding-box, border-box;
+}
+.navy .card:hover,
+.navy .hero .card:hover,
+.navy .checklist:hover{
+  background:
+    linear-gradient(rgba(var(--panel), .88), rgba(var(--panel), .88)) padding-box,
+    conic-gradient(from var(--lantern-angle), rgba(var(--accent-rgb),.15) 0 40%, rgba(var(--accent-rgb),.95) 50%, rgba(240,200,90,.95) 58%, rgba(var(--accent-rgb),.15) 70% 100%) border-box;
+  background-origin:border-box;
+  background-clip:padding-box, border-box;
+}
+.navy .plan.featured:hover{
+  background:
+    linear-gradient(180deg, rgba(var(--accent-rgb),.18), rgba(var(--panel), .90)) padding-box,
+    conic-gradient(from var(--lantern-angle), rgba(var(--accent-rgb),.2) 0 40%, rgba(var(--accent-rgb),.95) 50%, rgba(240,200,90,.95) 58%, rgba(var(--accent-rgb),.2) 70% 100%) border-box;
+  background-origin:border-box;
+  background-clip:padding-box, border-box;
+}
+
+/* Light sweep stays, tinted gold on navy (no cyan). */
+.navy .hero-bg::after{
+  background:linear-gradient(110deg, transparent 0 36%, rgba(var(--accent-rgb),.16) 48%, rgba(247,248,252,.08) 52%, transparent 64% 100%);
+}
+
+/* Sticky quote bar: navy fill, gold outline, never a gold fill at the edge. */
+.navy .sticky-cta{
+  background:var(--bar-bg);
+  border-top:1px solid var(--line);
+  box-shadow:none;
+}
+.navy .sticky-cta .btn,
+.navy .sticky-cta .btn-primary,
+.navy .sticky-cta .btn-primary:hover,
+.navy .sticky-cta .btn-primary:focus-visible{
+  background:var(--bar-btn);
+  color:var(--bar-text);
+  border:1px solid var(--accent);
+  box-shadow:0 0 0 1px rgba(var(--accent-rgb),.16);
+}
+.navy .sticky-cta .btn .arr{color:var(--accent)}
+.navy .sticky-cta .btn-primary:hover,
+.navy .sticky-cta .btn-primary:focus-visible{
+  background:#163866;
+  color:var(--bar-text);
+  border-color:var(--accent-hover);
+  box-shadow:0 0 0 1px rgba(var(--accent-rgb),.28);
+}
+
+@media (max-width:860px){
+  .navy .nav{inset:calc(var(--switcher-h) + 68px) 0 0 0;background:var(--ink)}
+}
+
+.navy.scheme-demo .progress{top:calc(var(--switcher-h) + 68px)}

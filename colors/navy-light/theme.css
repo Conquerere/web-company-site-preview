@@ -1,0 +1,26 @@
+/* Navy Light: white base, navy type, gold accents. Palette-only demo. */
+:root{
+  --ink:#F5F7FC; --ink-rgb:245, 247, 252;
+  --surface:#FFFFFF; --surface-rgb:255, 255, 255; --surface2:#E8EEF6;
+  --line:#C5D0E0; --line-hover:#9AADC4;
+  --text:#0B1F3F; --text-rgb:11, 31, 63; --muted:#3E516C;
+  --accent:#E8B83A; --accent-rgb:232, 184, 58;
+  --accent-dim:#C49A2E; --accent-hover:#F0C85A;
+  --on-accent:#0B1F3F;
+  --highlight:#0B1F3F;
+  --err:#B42318;
+  --grid-dot:rgba(11,31,63,.08);
+  --link:#0B1F3F; --link-hover:#163866;
+  --secondary:#0B1F3F; --secondary-rgb:11, 31, 63;
+  --signal:#0B1F3F; --signal-rgb:11, 31, 63;
+  --hl-from:#0B1F3F; --hl-to:#163866;
+  --bar-bg:#0B1F3F; --bar-btn:#0E2A52; --bar-text:#F7F8FC;
+  --panel:255, 255, 255;
+  --plan-featured:linear-gradient(180deg, rgba(var(--accent-rgb), .16), var(--surface));
+  --tile-1:radial-gradient(circle at 20% 20%, rgba(232,184,58,.28), transparent 55%), linear-gradient(135deg, #E8EEF6, #F5F7FC);
+  --tile-2:linear-gradient(135deg, #E8EEF6, #F5F7FC);
+  --tile-3:repeating-linear-gradient(115deg, #E8EEF6 0 14px, #FFFFFF 14px 28px);
+  --tile-4:radial-gradient(circle at 80% 80%, rgba(11,31,63,.10), transparent 50%), #E8EEF6;
+  --tile-5:radial-gradient(circle at 30% 70%, rgba(232,184,58,.22), transparent 45%), #E8EEF6;
+  --tile-6:linear-gradient(160deg, #FFFFFF, #E8EEF6);
+}
