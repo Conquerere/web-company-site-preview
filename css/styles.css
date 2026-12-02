@@ -1,4 +1,4 @@
-/* Inland Signal — Lantern Signal design system. All tokens live in :root.
+/* Inland Web & SEO — Lantern Signal design system. All tokens live in :root.
    Chosen by Elijah Roy on Dec 1, 2026, replacing Campfire. */
 :root{
   --ink:#0B0E14; --ink-rgb:11, 14, 20;
@@ -47,8 +47,9 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 .site-header.scrolled{border-color:var(--line)}
 .site-header.scrolled::before{background:rgba(var(--ink-rgb),.92)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:inline-flex;align-items:center;gap:.65rem;font-weight:800;letter-spacing:-.02em;font-size:1.15rem}
-.logo{transition:transform .4s var(--ease)}
+.brand{display:inline-flex;align-items:center;gap:.65rem;font-weight:800;letter-spacing:-.02em;font-size:1.15rem;min-width:0}
+.brand span{white-space:nowrap}
+.logo{height:30px;width:auto;flex:0 0 auto;transition:transform .4s var(--ease)}
 .brand:hover .logo{transform:rotate(-8deg) scale(1.08)}
 .nav{display:flex;align-items:center;gap:1.75rem}
 .nav ul{display:flex;gap:1.6rem}
@@ -259,6 +260,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
   .contact-grid{grid-template-columns:1fr}
 }
 @media (max-width:860px){
+  .brand{font-size:1.02rem;gap:.45rem}
+  .logo{height:28px}
   .menu-btn{display:block}
   .nav{position:fixed;inset:68px 0 0 0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1rem;padding:1.5rem 1.25rem calc(2rem + env(safe-area-inset-bottom, 0px));background:var(--ink);transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .35s var(--ease),visibility 0s .35s;overflow:auto}
   .nav.open{opacity:1;transform:none;visibility:visible;transition:opacity .3s,transform .35s var(--ease)}
