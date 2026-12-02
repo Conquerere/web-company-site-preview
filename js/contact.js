@@ -1,10 +1,10 @@
-/* Contact page quote form (#quote-page-form): validation, builder prefill, submit.
-   TODO(backend): set FORM_ENDPOINT to a real form handler (Formspree, Basin,
-   a Cloudflare Worker, etc.). Until then NOTHING is sent anywhere: the form
-   validates, then shows a preview-mode message with the email fallback. */
+/* Quote form (#quote-page-form, contact page + home page): validation, builder prefill, submit.
+   Submits to /api/contact, a Cloudflare Worker (contact-worker/index.js) that emails
+   contact@iwshq.com. Without JavaScript the form still posts to the same URL (HTML
+   response). The Worker route exists only on inlandwebandseo.com, so on any other host
+   (previews, GitHub Pages, local files) the form validates and shows a preview-mode note. */
 (function () {
   'use strict';
-  var FORM_ENDPOINT = ''; // TODO: e.g. 'https://formspree.io/f/XXXXXXXX'
   var d = document;
   var form = d.getElementById('quote-page-form');
   if (!form) return;
@@ -64,14 +64,19 @@
     if (bad.length) { bad[0].focus(); show('bad', 'Please fix ' + bad.length + (bad.length > 1 ? ' fields' : ' field') + ' above.'); return; }
     var btn = form.querySelector('button[type=submit]');
     var name = form.elements.name.value.trim().split(' ')[0];
-    if (!FORM_ENDPOINT) {
-      show('ok', 'Thanks, ' + name + '! Preview mode: this form isn’t connected yet, so nothing was sent. You can also email Contact@iwsHQ.com.');
+    if (!/(^|\.)inlandwebandseo\.com$/.test(location.hostname)) {
+      show('ok', 'Thanks, ' + name + '! This is a preview copy of the site, so nothing was sent. You can email Contact@iwsHQ.com instead.');
       return;
     }
     btn.disabled = true;
-    fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); form.reset(); show('ok', 'Thanks, ' + name + '! I received your note and will reply personally. — Elijah'); })
-      .catch(function () { show('bad', 'Something didn’t send. Please try again in a moment.'); })
+    fetch(form.getAttribute('action') || '/api/contact', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) { var e = new Error(String(r.status)); e.detail = r.status === 422 && j && j.message ? j.message : ''; throw e; }
+        });
+      })
+      .then(function () { form.reset(); show('ok', 'Thanks, ' + name + '! I received your note and will reply personally. — Elijah'); })
+      .catch(function (e) { show('bad', (e && e.detail ? e.detail + ' ' : 'Something didn’t send. ') + 'Please try again in a moment, or email Contact@iwsHQ.com.'); })
       .then(function () { btn.disabled = false; });
   });
 })();
