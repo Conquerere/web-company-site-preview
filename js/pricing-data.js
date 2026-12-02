@@ -16,11 +16,11 @@ window.PRICING = {
     "WEB-CARE":      { name: "Care plan",             desc: "Everything in Care Lite + 3 small edits/mo", line: "web", monthly: 79 },
     "WEB-CARE-PLUS": { name: "Care plan Plus",        desc: "Unlimited small edits, 2 GBP posts/mo, traffic summary", line: "web", monthly: 149 },
     "SEO-SETUP":     { name: "SEO setup",             desc: "GBP setup/cleanup, Analytics, Search Console, citations", line: "seo", oneTime: 300 },
-    "SEO-GLOBAL-SETUP": { name: "Global Expansion setup", desc: "Hreflang plan, multi-region keyword research, technical international audit", line: "seo", oneTime: 1500 },
+    "SEO-NATIONAL-SETUP": { name: "National Reach setup", desc: "National keyword research, technical SEO audit, 90-day content plan", line: "seo", oneTime: 995 },
     "SEO-BASICS":    { name: "Local Basics",          desc: "Local SEO foundation, no new pages, 10 tracked keywords", line: "seo", monthly: 345 },
     "SEO-GROW":      { name: "Local Growth",          desc: "2 new pages/mo, local links, 25 keywords, monthly call", line: "seo", monthly: 795 },
     "SEO-DOM":       { name: "Local Dominate",        desc: "4 new pages/mo, 50 keywords, competitor monitoring", line: "seo", monthly: 1495 },
-    "SEO-GLOBAL":    { name: "Global Expansion",      desc: "National + up to 2 added markets, hreflang, content at scale", line: "seo", monthly: 2995 },
+    "SEO-NATIONAL":  { name: "National Reach",        desc: "US nationwide keywords, content at scale, digital PR, technical SEO", line: "seo", monthly: 2995 },
     "QR-KIT-S":      { name: "Review Starter Kit",    desc: "QR setup + 1 counter stand + 10 NFC/QR cards", line: "qr", oneTime: 249 },
     "QR-KIT-C":      { name: "Review Counter Kit",    desc: "QR setup + 3 stands + 25 cards + 25 stickers", line: "qr", oneTime: 499 },
     "QR-MGMT-ESS":   { name: "Review mgmt Essentials", desc: "Monitoring, alerts, up to 10 drafted replies/mo", line: "qr", monthly: 59 },
@@ -34,8 +34,8 @@ window.PRICING = {
       { label: "Care plan", type: "one", name: "web-care", items: ["CARE-LITE", "WEB-CARE", "WEB-CARE-PLUS"] }
     ]},
     { line: "seo", title: "SEO", note: "monthly subscription", parts: [
-      { label: "Plan", type: "one", name: "seo-plan", items: ["SEO-BASICS", "SEO-GROW", "SEO-DOM", "SEO-GLOBAL"],
-        autoAdd: "SEO-SETUP", autoAddByItem: { "SEO-GLOBAL": "SEO-GLOBAL-SETUP" } }
+      { label: "Plan", type: "one", name: "seo-plan", items: ["SEO-BASICS", "SEO-GROW", "SEO-DOM", "SEO-NATIONAL"],
+        autoAdd: "SEO-SETUP", autoAddByItem: { "SEO-NATIONAL": "SEO-NATIONAL-SETUP" } }
     ]},
     { line: "qr", title: "Google review QR", note: "kit + optional management", parts: [
       { label: "Kit", type: "one", name: "qr-kit", items: ["QR-KIT-S", "QR-KIT-C"] },
@@ -53,7 +53,7 @@ window.PRICING = {
     { id: "BUNDLE-STOREFRONT", name: "Storefront", oneTime: 3599, monthly: 494,
       items: ["WEB-SHOP", "QR-KIT-S", "WEB-CARE-PLUS", "SEO-BASICS", "QR-MGMT-ESS"] },
     { id: "BUNDLE-EXPAND",  name: "Expand",   oneTime: 4499, monthly: 2703,
-      items: ["WEB-PRO", "WEB-LOGO", "QR-KIT-C", "WEB-CARE-PLUS", "SEO-GLOBAL", "QR-MGMT-PLUS"] }
+      items: ["WEB-PRO", "WEB-LOGO", "QR-KIT-C", "WEB-CARE-PLUS", "SEO-NATIONAL", "QR-MGMT-PLUS"] }
   ],
   // Mix & match: any 2 service lines on a 12-month term = 5% off the monthly items
   mixMatch: { lines: 2, monthlyPct: 0.05 }

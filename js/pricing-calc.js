@@ -2,7 +2,7 @@
    scripts/test_builder.js. Rules (docs/services/SERVICES-CATALOG.md §6):
    - A selection that contains a named bundle is priced as bundle + extras at
      list. SEO setup stays waived. No combo discount on top.
-   - Otherwise, a local SEO plan adds SEO setup at list; Global Expansion adds Global Expansion setup at list.
+   - Otherwise, a local SEO plan adds SEO setup at list; National Reach adds National Reach setup at list.
    - 2+ service lines on a 12-month term -> 5% off monthly items only
      (rounded on the monthly total). Does not stack with a named bundle.
    - Annual prepay (opts.prepay) is 10% off monthly in total, combo included.
@@ -22,7 +22,7 @@
       once += it.oneTime || 0; monthly += it.monthly || 0; lines[it.line] = true; names.push(it.name);
     });
     var setupId = null;
-    if (ids.indexOf('SEO-GLOBAL') !== -1) setupId = 'SEO-GLOBAL-SETUP';
+    if (ids.indexOf('SEO-NATIONAL') !== -1) setupId = 'SEO-NATIONAL-SETUP';
     else if (ids.some(function (id) { return id === 'SEO-BASICS' || id === 'SEO-GROW' || id === 'SEO-DOM'; })) setupId = 'SEO-SETUP';
     var hasSeo = !!setupId;
     var setup = hasSeo ? P.items[setupId].oneTime : 0;
