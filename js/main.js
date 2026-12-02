@@ -109,23 +109,7 @@
     upd();
   }
 
-  /* Mobile sticky CTA (hidden near the page's own CTA/form/footer) */
-  var cta = $('.nav-cta');
-  if (cta && !/contact/.test(location.pathname)) {
-    var sc = d.createElement('div'); sc.className = 'sticky-cta';
-    var a = d.createElement('a'); a.className = 'btn btn-primary btn-lg'; a.href = cta.getAttribute('href');
-    a.innerHTML = 'Get a quote <span class="arr" aria-hidden="true">\u2192</span>';
-    sc.appendChild(a); d.body.appendChild(sc);
-    var hideEls = $$('.hero, .page-hero, .cta-band, #contact, #quote, .site-footer'), vis = {};
-    if ('IntersectionObserver' in window) {
-      var co = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { vis[e.target.className + e.target.id] = e.isIntersecting; });
-        var any = false; for (var k in vis) if (vis[k]) any = true;
-        sc.classList.toggle('show', !any);
-      });
-      hideEls.forEach(function (n) { co.observe(n); });
-    }
-  }
+  /* Mobile quote CTA is the header button (.header-cta). A fixed gold bar at the bottom tints iOS 26 Safari's toolbar, so it is not injected. */
 
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();

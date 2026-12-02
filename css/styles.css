@@ -27,7 +27,7 @@
   --tile-6:linear-gradient(160deg, #1A2434, #0B0E14 60%), radial-gradient(circle, rgba(242,238,230,.08) 1px, transparent 1px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;background:var(--ink)}
 body{margin:0;background:var(--ink);color:var(--text);font:400 1.0625rem/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -61,6 +61,7 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 .bars i:first-child{top:18px}.bars i:last-child{top:26px}
 .menu-btn[aria-expanded=true] .bars i:first-child{top:22px;transform:rotate(45deg)}
 .menu-btn[aria-expanded=true] .bars i:last-child{top:22px;transform:rotate(-45deg)}
+.bar-end,.header-cta{display:none}
 
 /* Buttons */
 .btn{--bg:var(--surface2);display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.7rem 1.35rem;border-radius:999px;font:700 .98rem/1 var(--font);border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s,color .25s}
@@ -249,13 +250,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 }
 @media (max-width:860px){
   .menu-btn{display:block}
-  .nav{position:fixed;inset:68px 0 0 0;flex-direction:column;align-items:stretch;justify-content:space-between;gap:1rem;padding:1.5rem 1.25rem 2rem;background:var(--ink);transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .35s var(--ease),visibility 0s .35s;overflow:auto}
+  .bar-end{display:flex;align-items:center;gap:.5rem;flex:none}
+  .header-cta{display:inline-flex;min-height:40px;padding:.45rem .85rem;font-size:.88rem;box-shadow:none}
+  .header-cta:hover,.header-cta:focus-visible{box-shadow:none}
+  .nav{position:fixed;inset:68px 0 0 0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1rem;padding:1.5rem 1.25rem calc(2rem + env(safe-area-inset-bottom, 0px));background:var(--ink);transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .35s var(--ease),visibility 0s .35s;overflow:auto}
   .nav.open{opacity:1;transform:none;visibility:visible;transition:opacity .3s,transform .35s var(--ease)}
   .nav ul{flex-direction:column;gap:0}
   .nav ul a{display:block;font-size:1.7rem;font-weight:700;color:var(--text);padding:1rem 0;border-bottom:1px solid var(--line);letter-spacing:-.02em}
   .nav ul a::after{display:none}
-  .nav-cta{min-height:56px}
+  /* Quote CTA lives in the header on mobile; keep it out of the sheet so no gold sits at the bottom edge. */
+  .nav-cta{display:none}
   body.lock{overflow:hidden}
+  body.lock .header-cta{visibility:hidden}
 }
 @media (max-width:700px){
   .services,.stats,.plans,.work,.quotes,.why,.steps{grid-template-columns:1fr}
@@ -314,17 +320,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .prose a,.ans a,.sub a:not(.btn):not(.more),.lead a:not(.btn),.fine a,.note a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-thickness .2s,color .2s}
 .prose a:hover,.ans a:hover,.sub a:not(.btn):not(.more):hover,.lead a:not(.btn):hover,.fine a:hover,.note a:hover{text-decoration-thickness:2px;color:var(--link-hover)}
 
-/* v2: scroll progress + mobile sticky CTA (injected by main.js).
-   The progress bar sits under the 68px header, not flush with the viewport
-   top, so iOS Safari does not tint its chrome gold. The sticky CTA uses an
-   opaque ink bar all the way to the bottom edge (including the safe area)
-   for the same reason; the gold button is inset and has no downward glow. */
+/* v2: scroll progress sits under the 68px header, not flush with the top,
+   so iOS Safari does not tint its chrome gold. The mobile quote CTA is in
+   the header (.header-cta); the old bottom sticky bar is disabled because
+   iOS 26 Safari sampled the gold button and tinted its toolbar. */
 .progress{position:fixed;left:0;top:68px;height:3px;width:100%;z-index:60;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none}
-.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom, 0px));background:var(--ink);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--ease);box-shadow:none}
-.sticky-cta .btn,.sticky-cta .btn-primary,.sticky-cta .btn-primary:hover,.sticky-cta .btn-primary:focus-visible{width:100%;box-shadow:none}
-.sticky-cta.show{transform:none}
-@media (max-width:860px){.sticky-cta{display:block}body.lock .sticky-cta{display:none}}
-@media (prefers-reduced-motion:reduce){.progress{display:none}.sticky-cta{transition:none}}
+.sticky-cta{display:none!important}
+@media (prefers-reduced-motion:reduce){.progress{display:none}}
 
 /* v2: homepage quote form (shared contact.js markup) */
 .form .chips{margin-top:.1rem}
@@ -386,11 +388,6 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
 .btn-primary:hover{
   background:var(--accent-hover);
   box-shadow:0 0 22px rgba(var(--accent-rgb),.42), 0 8px 36px -4px rgba(var(--accent-rgb),.55);
-}
-.sticky-cta .btn-primary,
-.sticky-cta .btn-primary:hover,
-.sticky-cta .btn-primary:focus-visible{
-  box-shadow:none;
 }
 
 /* Frosted #141A24 panels. Blur is reserved for the hero checklist, where the
@@ -482,4 +479,11 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
 @media (prefers-reduced-motion:reduce){
   .hero-bg::after{animation:none;background-position:42% 0;opacity:.7}
   .card:hover,.plan.featured:hover{animation:none}
+}
+
+/* Compact header CTA: no gold glow, even after the Signal button treatment. */
+@media (max-width:860px){
+  .header-cta.btn-primary,
+  .header-cta.btn-primary:hover,
+  .header-cta.btn-primary:focus-visible{box-shadow:none}
 }
