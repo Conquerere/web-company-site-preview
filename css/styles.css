@@ -314,10 +314,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .prose a,.ans a,.sub a:not(.btn):not(.more),.lead a:not(.btn),.fine a,.note a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-thickness .2s,color .2s}
 .prose a:hover,.ans a:hover,.sub a:not(.btn):not(.more):hover,.lead a:not(.btn):hover,.fine a:hover,.note a:hover{text-decoration-thickness:2px;color:var(--link-hover)}
 
-/* v2: scroll progress + mobile sticky CTA (injected by main.js) */
-.progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none}
-.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;padding:.65rem 1rem calc(.65rem + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(var(--ink-rgb),.92) 35%);transform:translateY(110%);transition:transform .35s var(--ease)}
-.sticky-cta .btn{width:100%;box-shadow:0 10px 30px -10px rgba(var(--accent-rgb),.6)}
+/* v2: scroll progress + mobile sticky CTA (injected by main.js).
+   The progress bar sits under the 68px header, not flush with the viewport
+   top, so iOS Safari does not tint its chrome gold. The sticky CTA uses an
+   opaque ink bar all the way to the bottom edge (including the safe area)
+   for the same reason; the gold button is inset and has no downward glow. */
+.progress{position:fixed;left:0;top:68px;height:3px;width:100%;z-index:60;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom, 0px));background:var(--ink);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--ease);box-shadow:none}
+.sticky-cta .btn,.sticky-cta .btn-primary,.sticky-cta .btn-primary:hover,.sticky-cta .btn-primary:focus-visible{width:100%;box-shadow:none}
 .sticky-cta.show{transform:none}
 @media (max-width:860px){.sticky-cta{display:block}body.lock .sticky-cta{display:none}}
 @media (prefers-reduced-motion:reduce){.progress{display:none}.sticky-cta{transition:none}}
@@ -382,6 +386,11 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
 .btn-primary:hover{
   background:var(--accent-hover);
   box-shadow:0 0 22px rgba(var(--accent-rgb),.42), 0 8px 36px -4px rgba(var(--accent-rgb),.55);
+}
+.sticky-cta .btn-primary,
+.sticky-cta .btn-primary:hover,
+.sticky-cta .btn-primary:focus-visible{
+  box-shadow:none;
 }
 
 /* Frosted #141A24 panels. Blur is reserved for the hero checklist, where the
