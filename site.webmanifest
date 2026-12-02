@@ -3,8 +3,8 @@
   "short_name": "Web Studio",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#141210",
-  "theme_color": "#141210",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
   "icons": [
     {
       "src": "assets/icon-192.png",

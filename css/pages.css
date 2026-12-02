@@ -1,5 +1,5 @@
 /* Web Studio: inner-page components (services, pricing builder, about, contact, 404).
-   Extends css/styles.css (homepage design system, "Campfire"); uses its tokens only.
+   Extends css/styles.css (homepage design system, "Lantern Signal"); uses its tokens only.
    Load AFTER styles.css. */
 
 /* Native checkboxes/radios: styles.css sets appearance:none on all inputs */
@@ -67,14 +67,14 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
 .opt{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;margin-bottom:.6rem;cursor:pointer;background:var(--ink);transition:border-color .2s,background .2s}
 .opt:hover{border-color:var(--line-hover)}
 .opt:has(input:checked){border-color:var(--accent);background:rgba(var(--accent-rgb),.06)}
-.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt:has(input:focus-visible){outline:3px solid var(--signal);outline-offset:2px}
 .opt-name{display:block;font-weight:700}
 .opt-desc{display:block;color:var(--muted);font-size:.88rem;line-height:1.45}
 .opt-price{font:600 .88rem var(--mono);text-align:right;white-space:nowrap;color:var(--text)}
 .presets{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.25rem;align-items:center}
 .presets span{font:600 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:.25rem}
 .presets .btn{min-height:40px;padding:.5rem 1rem;font-size:.9rem}
-.summary{position:sticky;top:88px;border:1px solid rgba(var(--accent-rgb),.4);border-radius:var(--r);padding:1.6rem;background:linear-gradient(180deg,#3A2C18,var(--surface))}
+.summary{position:sticky;top:88px;border:1px solid rgba(var(--accent-rgb),.4);border-radius:var(--r);padding:1.6rem;background:linear-gradient(180deg, rgba(var(--accent-rgb),.14), var(--surface))}
 .summary h3{font-size:1.25rem}
 .summary .lines{color:var(--muted);font-size:.92rem;margin-top:.5rem;min-height:1.4em}
 .summary dl{display:grid;grid-template-columns:1fr auto;gap:.6rem 1rem;margin:1.25rem 0}
