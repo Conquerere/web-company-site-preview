@@ -175,6 +175,9 @@ h3{font-size:1.2rem;letter-spacing:-.015em;line-height:1.25}
 .toggle button:not(.on):hover{color:var(--text)}
 .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--accent);border-radius:999px;transition:transform .35s var(--ease)}
 .toggle[data-mode=monthly] .thumb{transform:translateX(100%)}
+/* Pricing page: Bundles is first, so the thumb sits left on monthly and slides right for launches */
+.toggle[data-view-toggle][data-mode=monthly] .thumb{transform:none}
+.toggle[data-view-toggle][data-mode=once] .thumb{transform:translateX(100%)}
 .plans{grid-template-columns:repeat(3,1fr);align-items:stretch}
 .plan{display:flex;flex-direction:column;gap:.9rem;padding:2rem}
 .plan.featured{border-color:var(--accent);background:var(--plan-featured)}

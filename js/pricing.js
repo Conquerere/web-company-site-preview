@@ -24,8 +24,14 @@
     });
   }
 
-  // Deep link: /pricing/#bundles opens the Bundles view
-  if (tog && location.hash === '#bundles') { var bb = tog.querySelector('button[data-bill="monthly"]'); if (bb) bb.click(); }
+  // Deep links: Bundles is the default. /pricing/#bundles keeps that view;
+  // /pricing/#launches opens the Launches view.
+  if (tog) {
+    var hash = location.hash;
+    var want = (hash === '#launches') ? 'once' : 'monthly';
+    var bb = tog.querySelector('button[data-bill="' + want + '"]');
+    if (bb) bb.click();
+  }
 
   /* ---- Package builder ---- */
   var form = d.getElementById('builder');
@@ -116,7 +122,7 @@
     out.meter.forEach(function (m, i) { m.classList.toggle('on', i < q.lines); });
 
     var hint = '', suggest = null;
-    if (!ids.length) hint = 'Pick a launch, or start from a bundle above.';
+    if (!ids.length) hint = 'Pick a bundle, or start from a launch above.';
     else if (q.bundle) hint = (q.extras && q.extras.length)
       ? 'Priced as the ' + q.bundle.name + ' bundle plus your extras at list price. The 5% combo does not stack with a bundle.'
       : 'Nice: this matches the ' + q.bundle.name + ' bundle exactly.';
