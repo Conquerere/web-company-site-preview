@@ -1,4 +1,4 @@
-/* Web Studio — vanilla JS, no dependencies. Every feature degrades gracefully. */
+/* Inland Signal — vanilla JS, no dependencies. Every feature degrades gracefully. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;

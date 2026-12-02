@@ -1,6 +1,6 @@
 {
-  "name": "Web Studio",
-  "short_name": "Web Studio",
+  "name": "Inland Signal",
+  "short_name": "Inland Signal",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0B0E14",
