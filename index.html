@@ -35,8 +35,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="css/styles.css?v=20261201-bf">
-<script defer src="js/main.js?v=20261201-bf"></script>
+<link rel="stylesheet" href="css/styles.css?v=20261201-er">
+<script defer src="js/main.js?v=20261201-er"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -103,6 +103,7 @@
       "name": "Elijah Roy",
       "jobTitle": "Founder & CEO",
       "url": "https://example.com/about/",
+      "image": "https://example.com/images/elijah-roy-800.jpg",
       "worksFor": {
         "@id": "https://example.com/#organization"
       }
@@ -294,6 +295,18 @@
       <p class="eyebrow">03 / Why Web Studio</p>
       <h2 id="results-title">What you can <span class="hl">expect</span>.</h2>
     </header>
+    <div class="founder-blurb reveal">
+      <picture class="founder-photo">
+        <source type="image/avif" srcset="images/elijah-roy-avatar-200.avif 200w, images/elijah-roy-avatar-400.avif 400w" sizes="96px">
+        <source type="image/webp" srcset="images/elijah-roy-avatar-200.webp 200w, images/elijah-roy-avatar-400.webp 400w" sizes="96px">
+        <img src="images/elijah-roy-avatar-400.jpg" width="400" height="400" alt="Elijah Roy, CEO and Founder of Web Studio" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <p class="founder-name">Elijah Roy</p>
+        <p class="founder-role">Founder &amp; CEO</p>
+        <a class="more" href="about/">About Elijah <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
     <div class="grid why">
       <div class="why-item reveal"><h3>One person, not a handoff chain</h3><p>Elijah Roy, founder and CEO, is who you talk to from the first conversation through launch and beyond.</p></div>
       <div class="why-item reveal" style="--d:70ms"><h3>Faster, with a human in charge</h3><p>AI tools draft, build and check the work. They don’t replace Elijah’s review.</p></div>
