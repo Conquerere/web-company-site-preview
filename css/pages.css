@@ -30,6 +30,9 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
 .prose p{color:var(--muted);margin-top:1rem}
 .prose p:first-child{margin-top:0}
 .prose h3{margin-top:1.75rem}
+.prose ul:not(.ticks){list-style:disc;margin:1rem 0 0;padding-left:1.25rem;color:var(--muted)}
+.prose ul:not(.ticks) li+li{margin-top:.65rem}
+.prose ul:not(.ticks) li::marker{color:var(--accent)}
 .prose .ticks{margin-top:1rem}
 .note{border:1px dashed var(--line);border-radius:14px;padding:1rem 1.2rem;color:var(--muted);font-size:.95rem;background:rgba(var(--surface-rgb),.6)}
 .note b{color:var(--text)}
