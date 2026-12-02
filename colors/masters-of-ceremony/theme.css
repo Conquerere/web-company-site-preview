@@ -1,0 +1,29 @@
+/* Masters of Ceremony: gray, white, gold, and blue. Palette-only demo.
+   Hues inspired by ceremonial dress gray, Honorary Guard blue, and gold
+   trim from the Masters of Ceremony Premium Warbond — colors only. */
+:root{
+  --ink:#1A1F28; --ink-rgb:26, 31, 40;
+  --surface:#252A34; --surface-rgb:37, 42, 52; --surface2:#2E3440;
+  --line:#3D4452; --line-hover:#545C6C;
+  --text:#F4F5F7; --text-rgb:244, 245, 247; --muted:#A8B4C8;
+  --accent:#E8B83A; --accent-rgb:232, 184, 58;
+  --accent-dim:#C49A2E; --accent-hover:#F0C85A;
+  --on-accent:#1A1F28;
+  --highlight:#E8B83A;
+  --err:#E07A6E;
+  --grid-dot:rgba(232,184,58,.12);
+  --link:#7BA3E0; --link-hover:#A0C0F0;
+  --secondary:#7BA3E0; --secondary-rgb:123, 163, 224;
+  --signal:#7BA3E0; --signal-rgb:123, 163, 224;
+  --hl-from:#E8B83A; --hl-to:#F0C85A;
+  --bar-bg:#1A1F28; --bar-btn:#252A34; --bar-text:#F4F5F7;
+  --bar-outline:#E8B83A; --bar-btn-hover:#2E3440;
+  --panel:37, 42, 52;
+  --plan-featured:linear-gradient(180deg, rgba(var(--accent-rgb), .14), var(--surface));
+  --tile-1:radial-gradient(circle at 20% 20%, rgba(232,184,58,.32), transparent 55%), linear-gradient(135deg, #2E3440, #1A1F28);
+  --tile-2:conic-gradient(from 200deg at 70% 30%, #2A3A58, #1A1F28, #8A6A28, #1A1F28);
+  --tile-3:repeating-linear-gradient(115deg, #1A1F28 0 14px, #2E3440 14px 28px);
+  --tile-4:radial-gradient(circle at 80% 80%, rgba(123,163,224,.28), transparent 50%), linear-gradient(200deg, #2E3440, #1A1F28);
+  --tile-5:radial-gradient(circle at 30% 70%, rgba(232,184,58,.24), transparent 45%), radial-gradient(circle at 80% 20%, rgba(123,163,224,.18), transparent 45%), #1A1F28;
+  --tile-6:linear-gradient(160deg, #2E3440, #1A1F28 60%), radial-gradient(circle, rgba(244,245,247,.08) 1px, transparent 1px);
+}

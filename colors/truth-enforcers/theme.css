@@ -1,0 +1,29 @@
+/* Truth Enforcers: white, red, and black. Palette-only Inland Signal demo.
+   Hues inspired by the official deep reds, crisp white, and inconspicuous black
+   of the Truth Enforcers Premium Warbond — colors only, no game styling. */
+:root{
+  --ink:#111010; --ink-rgb:17, 16, 16;
+  --surface:#1A1717; --surface-rgb:26, 23, 23; --surface2:#241F1F;
+  --line:#3A3333; --line-hover:#544C4C;
+  --text:#F7F5F4; --text-rgb:247, 245, 244; --muted:#B0AAA8;
+  --accent:#9B1B2A; --accent-rgb:155, 27, 42;
+  --accent-dim:#7A151F; --accent-hover:#C42132;
+  --on-accent:#FFFFFF;
+  --highlight:#F07171;
+  --err:#E07A6E;
+  --grid-dot:rgba(155,27,42,.16);
+  --link:#F07171; --link-hover:#FF8A8A;
+  --secondary:#F07171; --secondary-rgb:240, 113, 113;
+  --signal:#F07171; --signal-rgb:240, 113, 113;
+  --hl-from:#F07171; --hl-to:#FF8A8A;
+  --bar-bg:#111010; --bar-btn:#1A1717; --bar-text:#F7F5F4;
+  --bar-outline:#F07171; --bar-btn-hover:#241F1F;
+  --panel:26, 23, 23;
+  --plan-featured:linear-gradient(180deg, rgba(var(--accent-rgb), .16), var(--surface));
+  --tile-1:radial-gradient(circle at 20% 20%, rgba(155,27,42,.38), transparent 55%), linear-gradient(135deg, #241F1F, #111010);
+  --tile-2:conic-gradient(from 200deg at 70% 30%, #3A1A1E, #111010, #5A2028, #111010);
+  --tile-3:repeating-linear-gradient(115deg, #111010 0 14px, #241F1F 14px 28px);
+  --tile-4:radial-gradient(circle at 80% 80%, rgba(155,27,42,.28), transparent 50%), linear-gradient(200deg, #241F1F, #111010);
+  --tile-5:radial-gradient(circle at 30% 70%, rgba(155,27,42,.28), transparent 45%), radial-gradient(circle at 80% 20%, rgba(247,245,244,.08), transparent 45%), #111010;
+  --tile-6:linear-gradient(160deg, #241F1F, #111010 60%), radial-gradient(circle, rgba(247,245,244,.08) 1px, transparent 1px);
+}

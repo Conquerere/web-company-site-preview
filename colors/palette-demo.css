@@ -1,0 +1,69 @@
+/* Shared palette-only overrides for Truth Enforcers and Masters of Ceremony.
+   Keeps the Inland Signal layout, type, radii, and motion. No tactical
+   or construction styling. Sticky quote bar is always a dark fill with a
+   colored outline — never a light, gold, or red fill at the bottom edge. */
+
+.palette-demo .card,
+.palette-demo .hero .card,
+.palette-demo .checklist{
+  background:
+    linear-gradient(rgba(var(--panel), .88), rgba(var(--panel), .88)) padding-box,
+    linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05)) border-box;
+  background-origin:border-box;
+  background-clip:padding-box, border-box;
+}
+.palette-demo .plan.featured{
+  background:
+    linear-gradient(180deg, rgba(var(--accent-rgb),.16), rgba(var(--panel), .88)) padding-box,
+    linear-gradient(180deg, rgba(var(--accent-rgb),.45), rgba(255,255,255,.06)) border-box;
+  background-origin:border-box;
+  background-clip:padding-box, border-box;
+}
+.palette-demo .card:hover,
+.palette-demo .hero .card:hover,
+.palette-demo .checklist:hover{
+  background:
+    linear-gradient(rgba(var(--panel), .88), rgba(var(--panel), .88)) padding-box,
+    conic-gradient(from var(--lantern-angle), rgba(var(--accent-rgb),.15) 0 40%, rgba(var(--accent-rgb),.95) 50%, rgba(var(--signal-rgb),.85) 58%, rgba(var(--accent-rgb),.15) 70% 100%) border-box;
+  background-origin:border-box;
+  background-clip:padding-box, border-box;
+}
+.palette-demo .plan.featured:hover{
+  background:
+    linear-gradient(180deg, rgba(var(--accent-rgb),.18), rgba(var(--panel), .90)) padding-box,
+    conic-gradient(from var(--lantern-angle), rgba(var(--accent-rgb),.2) 0 40%, rgba(var(--accent-rgb),.95) 50%, rgba(var(--signal-rgb),.85) 58%, rgba(var(--accent-rgb),.2) 70% 100%) border-box;
+  background-origin:border-box;
+  background-clip:padding-box, border-box;
+}
+
+.palette-demo .hero-bg::after{
+  background:linear-gradient(110deg, transparent 0 36%, rgba(var(--accent-rgb),.16) 48%, rgba(var(--text-rgb),.08) 52%, transparent 64% 100%);
+}
+
+.palette-demo .sticky-cta{
+  background:var(--bar-bg);
+  border-top:1px solid var(--line);
+  box-shadow:none;
+}
+.palette-demo .sticky-cta .btn,
+.palette-demo .sticky-cta .btn-primary,
+.palette-demo .sticky-cta .btn-primary:hover,
+.palette-demo .sticky-cta .btn-primary:focus-visible{
+  background:var(--bar-btn);
+  color:var(--bar-text);
+  border:1px solid var(--bar-outline, var(--accent));
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--bar-outline, var(--accent)) 16%, transparent);
+}
+.palette-demo .sticky-cta .btn .arr{color:var(--bar-outline, var(--accent))}
+.palette-demo .sticky-cta .btn-primary:hover,
+.palette-demo .sticky-cta .btn-primary:focus-visible{
+  background:var(--bar-btn-hover, var(--surface2));
+  color:var(--bar-text);
+  border-color:var(--bar-outline, var(--accent-hover));
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--bar-outline, var(--accent)) 28%, transparent);
+}
+
+@media (max-width:860px){
+  .palette-demo .nav{inset:calc(var(--switcher-h) + 68px) 0 0 0;background:var(--ink)}
+}
+.palette-demo.scheme-demo .progress{top:calc(var(--switcher-h) + 68px)}

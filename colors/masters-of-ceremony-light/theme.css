@@ -1,0 +1,27 @@
+/* Masters of Ceremony Light: light gray-white base, charcoal type, gold buttons, blue links. */
+:root{
+  --ink:#F4F5F7; --ink-rgb:244, 245, 247;
+  --surface:#FFFFFF; --surface-rgb:255, 255, 255; --surface2:#E6E8ED;
+  --line:#C9CED6; --line-hover:#A8B0BC;
+  --text:#1A1F28; --text-rgb:26, 31, 40; --muted:#4A5568;
+  --accent:#E8B83A; --accent-rgb:232, 184, 58;
+  --accent-dim:#C49A2E; --accent-hover:#F0C85A;
+  --on-accent:#1A1F28;
+  --highlight:#1A1F28;
+  --err:#B42318;
+  --grid-dot:rgba(26,31,40,.08);
+  --link:#1E4A8C; --link-hover:#16366A;
+  --secondary:#1E4A8C; --secondary-rgb:30, 74, 140;
+  --signal:#1E4A8C; --signal-rgb:30, 74, 140;
+  --hl-from:#1A1F28; --hl-to:#1E4A8C;
+  --bar-bg:#1A1F28; --bar-btn:#252A34; --bar-text:#F4F5F7;
+  --bar-outline:#E8B83A; --bar-btn-hover:#2E3440;
+  --panel:255, 255, 255;
+  --plan-featured:linear-gradient(180deg, rgba(var(--accent-rgb), .16), var(--surface));
+  --tile-1:radial-gradient(circle at 20% 20%, rgba(232,184,58,.22), transparent 55%), linear-gradient(135deg, #E6E8ED, #F4F5F7);
+  --tile-2:linear-gradient(135deg, #E6E8ED, #F4F5F7);
+  --tile-3:repeating-linear-gradient(115deg, #E6E8ED 0 14px, #FFFFFF 14px 28px);
+  --tile-4:radial-gradient(circle at 80% 80%, rgba(30,74,140,.12), transparent 50%), #E6E8ED;
+  --tile-5:radial-gradient(circle at 30% 70%, rgba(232,184,58,.18), transparent 45%), #E6E8ED;
+  --tile-6:linear-gradient(160deg, #FFFFFF, #E6E8ED);
+}

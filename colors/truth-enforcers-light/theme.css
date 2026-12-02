@@ -1,0 +1,27 @@
+/* Truth Enforcers Light: white base, black type, official red accents. */
+:root{
+  --ink:#F7F5F4; --ink-rgb:247, 245, 244;
+  --surface:#FFFFFF; --surface-rgb:255, 255, 255; --surface2:#EDE9E8;
+  --line:#D4CECC; --line-hover:#B6AEAB;
+  --text:#111010; --text-rgb:17, 16, 16; --muted:#5A5553;
+  --accent:#9B1B2A; --accent-rgb:155, 27, 42;
+  --accent-dim:#7A151F; --accent-hover:#C42132;
+  --on-accent:#FFFFFF;
+  --highlight:#9B1B2A;
+  --err:#B42318;
+  --grid-dot:rgba(17,16,16,.08);
+  --link:#9B1B2A; --link-hover:#7A151F;
+  --secondary:#9B1B2A; --secondary-rgb:155, 27, 42;
+  --signal:#9B1B2A; --signal-rgb:155, 27, 42;
+  --hl-from:#9B1B2A; --hl-to:#7A151F;
+  --bar-bg:#111010; --bar-btn:#1A1717; --bar-text:#F7F5F4;
+  --bar-outline:#F07171; --bar-btn-hover:#241F1F;
+  --panel:255, 255, 255;
+  --plan-featured:linear-gradient(180deg, rgba(var(--accent-rgb), .12), var(--surface));
+  --tile-1:radial-gradient(circle at 20% 20%, rgba(155,27,42,.20), transparent 55%), linear-gradient(135deg, #EDE9E8, #F7F5F4);
+  --tile-2:linear-gradient(135deg, #EDE9E8, #F7F5F4);
+  --tile-3:repeating-linear-gradient(115deg, #EDE9E8 0 14px, #FFFFFF 14px 28px);
+  --tile-4:radial-gradient(circle at 80% 80%, rgba(155,27,42,.14), transparent 50%), #EDE9E8;
+  --tile-5:radial-gradient(circle at 30% 70%, rgba(155,27,42,.16), transparent 45%), #EDE9E8;
+  --tile-6:linear-gradient(160deg, #FFFFFF, #EDE9E8);
+}
