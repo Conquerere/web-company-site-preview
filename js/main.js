@@ -33,6 +33,7 @@
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     nav.classList.toggle('open', open);
     d.body.classList.toggle('lock', open);
+    if (open) nav.removeAttribute('inert'); // an inert nav cannot take focus
     if (open) { var f = $('a', nav); f && f.focus(); }
     else if (focusBtn) btn.focus();
   }
@@ -113,7 +114,7 @@
      so iOS 26 Safari samples the bottom edge as dark and keeps its toolbar dark. */
   var cta = $('.nav-cta');
   if (cta && !/contact/.test(location.pathname)) {
-    var sc = d.createElement('div'); sc.className = 'sticky-cta';
+    var sc = d.createElement('div'); sc.className = 'sticky-cta'; sc.setAttribute('role', 'region'); sc.setAttribute('aria-label', 'Get a quote');
     var a = d.createElement('a'); a.className = 'btn btn-primary btn-lg'; a.href = cta.getAttribute('href');
     a.innerHTML = 'Get a quote <span class="arr" aria-hidden="true">\u2192</span>';
     sc.appendChild(a); d.body.appendChild(sc);

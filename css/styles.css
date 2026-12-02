@@ -440,19 +440,21 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
   -webkit-mask-image:linear-gradient(#000 55%, transparent);
   mask-image:linear-gradient(#000 55%, transparent);
 }
+.hero-bg{overflow:hidden}
 .hero-bg::after{
   content:"";
   position:absolute;
-  inset:0;
+  inset:0 auto 0 0;
+  width:240%;
   pointer-events:none;
   background:linear-gradient(110deg, transparent 0 36%, rgba(var(--accent-rgb),.13) 48%, rgba(var(--signal-rgb),.10) 52%, transparent 64% 100%);
-  background-size:240% 100%;
-  background-position:120% 0;
+  transform:translate3d(-70%,0,0);
+  will-change:transform;
   animation:lantern-sweep 12s ease-in-out infinite;
 }
 @keyframes lantern-sweep{
-  0%{background-position:120% 0}
-  100%{background-position:-20% 0}
+  0%{transform:translate3d(-70%,0,0)}
+  100%{transform:translate3d(11.667%,0,0)}
 }
 
 .card:hover{
@@ -486,7 +488,7 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
 .card:hover .ico{background:rgba(var(--signal-rgb),.22)}
 
 @media (prefers-reduced-motion:reduce){
-  .hero-bg::after{animation:none;background-position:42% 0;opacity:.7}
+  .hero-bg::after{animation:none;transform:translate3d(-24.5%,0,0);opacity:.7}
   .card:hover,.plan.featured:hover{animation:none}
 }
 

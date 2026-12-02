@@ -25,12 +25,17 @@
   }
 
   // Deep links: Bundles is the default. /pricing/#bundles keeps that view;
-  // /pricing/#launches opens the Launches view.
+  // /pricing/#launches opens the Launches view. Also reacts to in-page hash changes.
   if (tog) {
-    var hash = location.hash;
-    var want = (hash === '#launches') ? 'once' : 'monthly';
-    var bb = tog.querySelector('button[data-bill="' + want + '"]');
-    if (bb) bb.click();
+    var applyHash = function () {
+      var want = (location.hash === '#launches') ? 'once' : 'monthly';
+      var bb = tog.querySelector('button[data-bill="' + want + '"]');
+      if (bb) bb.click();
+    };
+    applyHash();
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#launches' || location.hash === '#bundles') applyHash();
+    });
   }
 
   /* ---- Package builder ---- */
