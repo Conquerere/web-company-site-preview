@@ -65,7 +65,7 @@
     var btn = form.querySelector('button[type=submit]');
     var name = form.elements.name.value.trim().split(' ')[0];
     if (!FORM_ENDPOINT) {
-      show('ok', 'Thanks, ' + name + '! Preview mode: this form isn’t connected yet, so nothing was sent. A direct email address is coming soon.');
+      show('ok', 'Thanks, ' + name + '! Preview mode: this form isn’t connected yet, so nothing was sent. You can also email Contact@iwsHQ.com.');
       return;
     }
     btn.disabled = true;
