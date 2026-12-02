@@ -1,4 +1,5 @@
-/* Pricing page: one-time/monthly view switch + package builder.
+/* Pricing page: Launches / Bundles view switch + package builder.
+   (The switch buttons keep data-bill="once" for launches and "monthly" for bundles.)
    Data: js/pricing-data.js (window.PRICING). The .toggle text swap itself is
    handled by js/main.js; this file shows/hides the matching price groups. */
 (function () {
@@ -22,6 +23,9 @@
       d.querySelectorAll('[data-price-group]').forEach(function (g) { g.hidden = g.getAttribute('data-price-group') !== mode; });
     });
   }
+
+  // Deep link: /pricing/#bundles opens the Bundles view
+  if (tog && location.hash === '#bundles') { var bb = tog.querySelector('button[data-bill="monthly"]'); if (bb) bb.click(); }
 
   /* ---- Package builder ---- */
   var form = d.getElementById('builder');
@@ -112,17 +116,18 @@
     out.meter.forEach(function (m, i) { m.classList.toggle('on', i < q.lines); });
 
     var hint = '', suggest = null;
-    if (!ids.length) hint = 'Pick a service, or start from a bundle above.';
+    if (!ids.length) hint = 'Pick a launch, or start from a bundle above.';
     else if (q.bundle) hint = (q.extras && q.extras.length)
       ? 'Priced as the ' + q.bundle.name + ' bundle plus your extras at list price. The 5% combo does not stack with a bundle.'
       : 'Nice: this matches the ' + q.bundle.name + ' bundle exactly.';
-    else if (q.lines === 1) hint = 'Add a second service line on a 12-month term to get 5% off the monthly items, or pick a bundle to save more.';
+    else if (q.lines === 1) hint = q.monthly ? 'Monthly plans are sold with a launch. Add a Basic, Plus or Pro site to build a bundle and save.' : 'Add an SEO & Maintenance plan on a 12-month term to build a bundle and save.';
     else {
       suggest = closestBundle(ids);
       var sq = quote(suggest.items);
       hint = 'The ' + suggest.name + ' bundle saves ' + money(sq.save) + ' over 12 months versus buying those items separately.';
     }
-    if (q.included && q.included.length) hint += (hint ? ' ' : '') + 'Already included in your SEO & Maintenance plan at no extra charge: ' + q.included.join(', ') + '.';
+    if (q.included && q.included.length) hint += (hint ? ' ' : '') + 'Already included at no extra charge: ' + q.included.join(', ') + '.';
+    if (q.warn) hint += (hint ? ' ' : '') + q.warn;
     out.hint.textContent = hint;
     if (out.apply) {
       out.apply.hidden = !suggest;
@@ -139,7 +144,7 @@
     b.addEventListener('click', function () {
       var id = b.getAttribute('data-preset');
       var bun = P.bundles.filter(function (x) { return x.id === id; })[0];
-      setSelection(bun ? bun.items : []);
+      setSelection(bun ? bun.items : (id ? [id] : []));
     });
   });
   if (out.apply) out.apply.addEventListener('click', function () {
