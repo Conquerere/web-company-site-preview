@@ -3,8 +3,8 @@
   "short_name": "IWS",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0B0E14",
-  "theme_color": "#0B0E14",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2B3A4A",
   "icons": [
     {
       "src": "assets/icon-192.png",
