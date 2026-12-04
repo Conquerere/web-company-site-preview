@@ -1,170 +1,149 @@
-/* Pricing page: Launches / Bundles view switch + package builder.
-   (The switch buttons keep data-bill="once" for launches and "monthly" for bundles.)
-   Data: js/pricing-data.js (window.PRICING). The .toggle text swap itself is
-   handled by js/main.js; this file shows/hides the matching price groups. */
+/* Pricing page: three package cards + one checkout-style builder.
+   Data: js/pricing-data.js (window.PRICING.checkout), math: js/pricing-calc.js.
+   Deep links: /pricing/?bundle=BUNDLE-GROW#checkout or /pricing/?package=WEB-PLUS,SEO-GROW#checkout
+   preselect the checkout. The summary's CTA links to /contact/?package=<ids>, which
+   js/contact.js reads to prefill the quote form. */
 (function () {
   'use strict';
-  var P = window.PRICING;
-  if (!P) return;
+  var P = window.PRICING, C = window.PricingCalc;
+  if (!P || !C) return;
   var d = document;
   var fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: P.currency, maximumFractionDigits: 0 });
   var money = function (n) { return fmt.format(Math.round(n)); };
-
-  /* ---- View switch: show one-time or monthly price groups ---- */
-  var tog = d.querySelector('[data-view-toggle]');
-  if (tog) {
-    tog.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-bill]');
-      if (!b) return;
-      var mode = b.getAttribute('data-bill');
-      // main.js handles .on/aria-pressed for .toggle; do it here too in case main.js is absent
-      tog.setAttribute('data-mode', mode);
-      tog.querySelectorAll('button').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
-      d.querySelectorAll('[data-price-group]').forEach(function (g) { g.hidden = g.getAttribute('data-price-group') !== mode; });
-    });
-  }
-
-  // Deep links: Bundles is the default. /pricing/#bundles keeps that view;
-  // /pricing/#launches opens the Launches view. Also reacts to in-page hash changes.
-  if (tog) {
-    var applyHash = function () {
-      var want = (location.hash === '#launches') ? 'once' : 'monthly';
-      var bb = tog.querySelector('button[data-bill="' + want + '"]');
-      if (bb) bb.click();
-    };
-    applyHash();
-    window.addEventListener('hashchange', function () {
-      if (location.hash === '#launches' || location.hash === '#bundles') applyHash();
-    });
-  }
-
-  /* ---- Package builder ---- */
-  var form = d.getElementById('builder');
-  if (!form) return;
+  var $ = function (id) { return d.getElementById(id); };
+  var host = $('builder');
+  if (!host) return;
 
   function priceLabel(it) {
     var p = [];
-    if (it.oneTime) p.push(money(it.oneTime) + ' once');
+    if (it.oneTime) p.push(money(it.oneTime));
     if (it.monthly) p.push(money(it.monthly) + '/mo');
-    return p.join('<br>');
+    return p.join(' + ');
   }
-  function opt(type, name, id, value, title, desc, price, checked) {
-    return '<label class="opt' + (value ? '' : ' none') + '" for="' + id + '"><input type="' + type + '" name="' + name + '" id="' + id + '" value="' + value + '"' + (checked ? ' checked' : '') + '>' +
-      '<span><span class="opt-name">' + title + '</span><span class="opt-desc">' + desc + '</span></span>' +
-      '<span class="opt-price">' + price + '</span></label>';
+  function row(type, name, id, it, checked) {
+    return '<label class="opt compact" for="opt-' + id + '"><input type="' + type + '" name="' + name + '" id="opt-' + id + '" value="' + id + '"' + (checked ? ' checked' : '') + '>' +
+      '<span><span class="opt-name">' + it.name + '</span><span class="opt-desc">' + it.desc + '</span></span>' +
+      '<span class="opt-price" data-price="' + priceLabel(it) + '">' + priceLabel(it) + '</span></label>';
   }
 
-  // Render options from data
-  P.groups.forEach(function (g) {
-    var box = form.querySelector('[data-line="' + g.line + '"]');
-    if (!box) return;
-    var html = '';
-    g.parts.forEach(function (part) {
-      html += '<p class="sub-legend" id="lbl-' + part.name + '">' + part.label + '</p><div role="' + (part.type === 'one' ? 'radiogroup' : 'group') + '" aria-labelledby="lbl-' + part.name + '">';
-      if (part.type === 'one') html += opt('radio', part.name, part.name + '-none', '', 'None', 'Skip for now', '—', true);
-      part.items.forEach(function (id) {
-        var it = P.items[id];
-        html += opt(part.type === 'one' ? 'radio' : 'checkbox', part.name, 'opt-' + id, id, it.name, it.desc, priceLabel(it), false);
-      });
-      html += '</div>';
-      if (part.autoAdd || part.autoAddByItem) {
-        var bits = [];
-        if (part.autoAdd) {
-          var a = P.items[part.autoAdd];
-          bits.push('Local SEO plans include a one-time ' + a.name + ' (' + money(a.oneTime) + ')');
-        }
-        if (part.autoAddByItem) {
-          Object.keys(part.autoAddByItem).forEach(function (planId) {
-            var s = P.items[part.autoAddByItem[planId]];
-            var plan = P.items[planId];
-            bits.push((plan ? plan.name : planId) + ' includes a one-time ' + s.name + ' (' + money(s.oneTime) + ')');
-          });
-        }
-        html += '<p class="fine">' + bits.join('. ') + '. Setup is waived in bundles.</p>';
-      }
+  /* ---- Render the checkout groups ---- */
+  var html = '';
+  P.checkout.forEach(function (g, gi) {
+    html += '<fieldset class="co-group" id="co-' + g.id + '"><legend><span class="co-step">' + (gi + 1) + '</span>' + g.title + ' <small>' + g.note + '</small></legend>';
+    g.items.forEach(function (id) {
+      html += row(g.mode === 'radio' ? 'radio' : 'checkbox', g.mode === 'radio' ? g.name : 'x-' + g.id, id, P.items[id], g.mode === 'radio' && id === 'WEB-PLUS');
     });
-    box.insertAdjacentHTML('beforeend', html);
+    if (g.autoAdd || g.autoAddByItem) {
+      var bits = [];
+      if (g.autoAdd) bits.push('Local plans include a one-time ' + P.items[g.autoAdd].name + ' (' + money(P.items[g.autoAdd].oneTime) + ')');
+      Object.keys(g.autoAddByItem || {}).forEach(function (planId) {
+        var s = P.items[g.autoAddByItem[planId]];
+        bits.push(P.items[planId].name + ' includes a one-time ' + s.name + ' (' + money(s.oneTime) + ')');
+      });
+      html += '<p class="fine">' + bits.join('. ') + '. Setup is waived when your package and plan make a bundle.</p>';
+    }
+    html += '</fieldset>';
   });
+  html += '<p class="co-more">Something else? Ask Elijah when you request a quote: extra pages, copywriting, a local SEO audit or a custom build.</p>';
+  host.insertAdjacentHTML('afterbegin', html);
 
-  var $ = function (id) { return d.getElementById(id); };
   var out = {
     lines: $('sum-lines'), once: $('sum-once'), monthly: $('sum-monthly'), year: $('sum-year'),
     list: $('sum-list'), save: $('sum-save'), deal: $('sum-deal'), hint: $('sum-hint'),
-    meter: form.parentNode.querySelectorAll('.meter i'), cta: $('builder-cta'), apply: $('sum-apply')
+    cta: $('builder-cta'), apply: $('sum-apply')
   };
+  var planIds = P.checkout.filter(function (g) { return g.id === 'plan'; })[0].items;
+  var careIds = P.checkout.filter(function (g) { return g.id === 'care'; })[0].items;
+  var exclusive = [];
+  P.checkout.forEach(function (g) { (g.exclusive || []).forEach(function (s) { exclusive.push(s); }); });
 
+  function input(id) { return $('opt-' + id); }
   function selected() {
     var ids = [];
-    form.querySelectorAll('input:checked').forEach(function (i) { if (i.value) ids.push(i.value); });
+    host.querySelectorAll('input:checked').forEach(function (i) { if (i.value && !i.disabled) ids.push(i.value); });
     return ids;
   }
-  var C = window.PricingCalc;
-  var quote = function (ids) { return C.quote(P, ids); };
-  var closestBundle = function (ids) { return C.closestBundle(P, ids); };
-
+  function setIncluded(id, on, why) {
+    var i = input(id); if (!i) return;
+    i.disabled = on; if (on) i.checked = false;
+    var pr = i.closest('label').querySelector('.opt-price');
+    pr.textContent = on ? why : pr.getAttribute('data-price');
+    i.closest('label').classList.toggle('included', on);
+  }
   function setSelection(ids) {
-    form.querySelectorAll('input').forEach(function (i) {
-      if (i.type === 'radio') i.checked = i.value ? ids.indexOf(i.value) !== -1 : false;
-      else i.checked = ids.indexOf(i.value) !== -1;
-    });
-    // any radio group left empty falls back to "None"
-    P.groups.forEach(function (g) { g.parts.forEach(function (p) {
-      if (p.type === 'one' && !form.querySelector('input[name="' + p.name + '"]:checked')) $(p.name + '-none').checked = true;
-    }); });
+    host.querySelectorAll('input').forEach(function (i) { i.checked = ids.indexOf(i.value) !== -1; });
+    if (!host.querySelector('input[name="package"]:checked')) input('WEB-PLUS').checked = true;
     update();
   }
 
   function update() {
+    // Care is part of every monthly plan; booking is part of Pro.
+    var hasPlan = planIds.some(function (id) { return input(id).checked; });
+    careIds.forEach(function (id) { setIncluded(id, hasPlan, 'Included'); });
+    setIncluded('WEB-BOOK', input('WEB-PRO').checked, 'Included');
+
     var ids = selected();
-    var q = quote(ids);
-    out.lines.textContent = q.names.length ? q.names.join(' + ') : 'Nothing selected yet';
+    var q = C.quote(P, ids);
+    out.lines.textContent = q.names.join(' + ');
     out.once.textContent = money(q.once);
     out.monthly.textContent = money(q.monthly) + '/mo';
     out.year.textContent = money(q.year);
     out.list.textContent = money(q.listYear);
     out.save.textContent = q.save ? money(q.save) + ' (' + Math.round(q.save / q.listYear * 1000) / 10 + '%)' : '—';
-    out.deal.textContent = q.deal || 'None yet';
-    out.meter.forEach(function (m, i) { m.classList.toggle('on', i < q.lines); });
+    out.deal.textContent = q.deal || 'None';
 
     var hint = '', suggest = null;
-    if (!ids.length) hint = 'Pick a bundle, or start from a launch above.';
-    else if (q.bundle) hint = (q.extras && q.extras.length)
-      ? 'Priced as the ' + q.bundle.name + ' bundle plus your extras at list price. The 5% combo does not stack with a bundle.'
-      : 'Nice: this matches the ' + q.bundle.name + ' bundle exactly.';
-    else if (q.lines === 1) hint = q.monthly ? 'Monthly plans are sold with a launch. Add a Basic, Plus or Pro site to build a bundle and save.' : 'Add an SEO & Maintenance plan on a 12-month term to build a bundle and save.';
-    else {
-      suggest = closestBundle(ids);
-      var sq = quote(suggest.items);
-      hint = 'The ' + suggest.name + ' bundle saves ' + money(sq.save) + ' over 12 months versus buying those items separately.';
+    if (q.bundle) hint = (q.extras && q.extras.length)
+      ? 'Priced as the ' + q.bundle.name + ' bundle plus your extras at list price.'
+      : 'This matches the ' + q.bundle.name + ' bundle, so the SEO setup fee is waived.';
+    else if (q.lines === 1) hint = 'Add a monthly SEO & Maintenance plan to turn this package into a bundle and save.';
+    else if (q.monthly) {
+      suggest = C.closestBundle(P, ids);
+      hint = 'The ' + suggest.name + ' bundle saves ' + money(C.quote(P, suggest.items).save) + ' over 12 months versus buying those items separately.';
     }
-    if (q.included && q.included.length) hint += (hint ? ' ' : '') + 'Already included at no extra charge: ' + q.included.join(', ') + '.';
     if (q.warn) hint += (hint ? ' ' : '') + q.warn;
     out.hint.textContent = hint;
-    if (out.apply) {
-      out.apply.hidden = !suggest;
-      if (suggest) { out.apply.textContent = 'Switch to ' + suggest.name + ' bundle'; out.apply.dataset.bundle = suggest.id; }
-    }
-    var base = out.cta.getAttribute('data-base');
+    out.apply.hidden = !suggest;
+    if (suggest) { out.apply.textContent = 'Switch to ' + suggest.name + ' bundle'; out.apply.dataset.bundle = suggest.id; }
+
     var pkg = q.bundle ? [q.bundle.id].concat(q.extras || []).join(',') : ids.join(',');
-    out.cta.href = base + (ids.length ? '?package=' + encodeURIComponent(pkg) : '');
+    out.cta.href = out.cta.getAttribute('data-base') + '?package=' + encodeURIComponent(pkg);
   }
 
-  form.addEventListener('change', update);
-  form.addEventListener('submit', function (e) { e.preventDefault(); });
-  d.querySelectorAll('[data-preset]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var id = b.getAttribute('data-preset');
-      var bun = P.bundles.filter(function (x) { return x.id === id; })[0];
-      setSelection(bun ? bun.items : (id ? [id] : []));
-    });
+  host.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.type === 'checkbox' && t.checked) {
+      exclusive.forEach(function (set) {
+        if (set.indexOf(t.value) === -1) return;
+        set.forEach(function (id) { if (id !== t.value) input(id).checked = false; });
+      });
+    }
+    update();
   });
-  if (out.apply) out.apply.addEventListener('click', function () {
+  out.apply.addEventListener('click', function () {
     var bun = P.bundles.filter(function (x) { return x.id === out.apply.dataset.bundle; })[0];
     if (bun) setSelection(bun.items);
   });
 
-  // Deep link: /pricing/?bundle=BUNDLE-GROW#builder
-  var qp = new URLSearchParams(location.search).get('bundle');
-  var pre = qp && P.bundles.filter(function (x) { return x.id === qp; })[0];
-  if (pre) setSelection(pre.items); else update();
+  // "Choose <package>" buttons on the cards: select it in the checkout and jump there.
+  d.querySelectorAll('[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var tiers = P.checkout[0].items;
+      var keep = selected().filter(function (id) { return tiers.indexOf(id) === -1; });
+      setSelection(keep.concat(a.getAttribute('data-pick')));
+      var target = $('checkout');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', '#checkout');
+    });
+  });
+
+  // Deep links: ?bundle=BUNDLE-GROW or ?package=WEB-PLUS,SEO-GROW
+  var qs = new URLSearchParams(location.search);
+  var bid = qs.get('bundle'), pk = qs.get('package');
+  var bun = bid && P.bundles.filter(function (x) { return x.id === bid; })[0];
+  if (bun) setSelection(bun.items);
+  else if (pk) setSelection(pk.split(',').filter(function (id) { return P.items[id]; }));
+  else update();
 })();

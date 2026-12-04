@@ -118,7 +118,7 @@
     var a = d.createElement('a'); a.className = 'btn btn-primary btn-lg'; a.href = cta.getAttribute('href');
     a.innerHTML = 'Get a quote <span class="arr" aria-hidden="true">\u2192</span>';
     sc.appendChild(a); d.body.appendChild(sc);
-    var hideEls = $$('.hero, .page-hero, .cta-band, #contact, #quote, .site-footer'), vis = {};
+    var hideEls = $$('.hero, .page-hero, .cta-band, #contact, #quote, #checkout, .site-footer'), vis = {};
     if ('IntersectionObserver' in window) {
       var co = new IntersectionObserver(function (es) {
         es.forEach(function (e) { vis[e.target.className + e.target.id] = e.isIntersecting; });

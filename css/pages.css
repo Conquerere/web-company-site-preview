@@ -164,3 +164,24 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
 
 .prose blockquote{margin:1.25rem 0 0;padding:0 0 0 1rem;border-left:2px solid var(--accent)}
 .prose blockquote p+p{margin-top:.75rem}
+
+/* Pricing checkout: compact option rows grouped in numbered fieldsets */
+.builder .co-group{padding:1.1rem 1.1rem .55rem;margin:0 0 1rem}
+.builder .co-group legend{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem .5rem;font-size:1.05rem}
+.co-step{display:inline-grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:50%;background:rgba(var(--accent-rgb),.16);color:var(--text);font:700 .8rem var(--mono)}
+.builder .co-group legend small{margin-left:.15rem}
+.opt.compact{padding:.6rem .85rem;gap:.75rem;margin-bottom:.45rem;border-radius:10px}
+.opt.compact .opt-name{font-size:.95rem;line-height:1.3}
+.opt.compact .opt-desc{font-size:.84rem;line-height:1.35}
+.opt.compact .opt-price{font-size:.84rem}
+.opt.included{opacity:.7;cursor:default;border-style:dashed}
+.opt.included:hover{border-color:var(--line)}
+.builder .co-group .fine{margin:.35rem 0 .6rem}
+.co-more{color:var(--muted);font-size:.95rem;margin:.25rem .25rem 0}
+.summary .fine{font-size:.82rem}
+@media (max-width:620px){
+  .opt.compact{grid-template-columns:auto 1fr auto;align-items:start}
+  .opt.compact input{margin-top:.2rem}
+  .opt.compact .opt-price{grid-column:auto;text-align:right;padding-top:.1rem}
+  .builder .co-group{padding:1rem .8rem .45rem}
+}
