@@ -1,7 +1,8 @@
-/* Inland Web & SEO theme: white, slate navy and charcoal ("Slate, darker"). Loaded LAST on every page.
-   Slate (#2B3A4A) is the accent: buttons, links, badge, heading, featured moments, sticky quote bar.
-   Charcoal is body text, the ticker and the footer. Dark hints: slate hero bands on every page,
-   charcoal ("ink") and slate sections that alternate with light ones (see the end of this file). */
+/* Inland Web & SEO theme: Slate darker with a brass accent. Loaded LAST on every page.
+   Base is white, slate (#2B3A4A) and charcoal (#22262B). Brass is the pop accent:
+   #D4A24C on dark bands, #8A6214 (ink) on light surfaces. Logo badge, ticker, footer
+   and the mobile quote bar stay slate/charcoal. The quote bar stays slate to the
+   bottom edge (no gold or light fill); only its pill uses the brass pop. */
 
 @font-face{font-family:"Instrument Serif";src:url("../fonts/instrument-serif.woff2") format("woff2");font-style:normal;font-weight:400;font-display:block}
 @font-face{font-family:"Instrument Serif";src:url("../fonts/instrument-serif-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:block}
@@ -353,3 +354,79 @@ input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
 .err-page.dark-band .err-code{color:#fff}
 .err-page.dark-band .btn-primary{background:#fff;color:var(--navy);border-color:#fff}
 .dark-band .card .more,.dark-band .card .fine a,.dark-band .card .more:hover{color:var(--navy-text)}
+
+/* ---- Brass accent, sitewide -----------------------------------------------------------------
+   Pop #D4A24C on slate and charcoal bands (5.0:1+). Ink #8A6214 on white and mist (5.0:1+).
+   Used with restraint: primary CTAs, eyebrow kickers, italic highlights, icons, ticks,
+   stat numbers and link hover. The sticky quote bar stays slate to the bottom edge
+   (no gold or light fill); only the pill uses the pop accent. */
+:root{
+  --pop:#D4A24C; --pop-rgb:212, 162, 76; --pop-hover:#E0B056;
+  --pop-ink:#8A6214; --pop-ink-rgb:138, 98, 20; --pop-ink-hover:#7A5610;
+  --on-pop:#22262B;
+}
+.btn-primary{background:var(--pop-ink);color:#fff;border-color:var(--pop-ink)}
+.btn-primary:hover{background:var(--pop-ink-hover);border-color:var(--pop-ink-hover);color:#fff;box-shadow:0 10px 24px -14px rgba(var(--pop-ink-rgb),.55)}
+.eyebrow{color:var(--pop-ink)}
+.dot{background:var(--pop-ink);box-shadow:none}
+.hl{color:var(--pop-ink)}
+.ico svg,.card:hover .ico svg{stroke:var(--pop-ink)}
+.stat b{color:var(--pop-ink)}
+.trust li::before{color:var(--pop-ink)}
+.ticks li::before{border-color:var(--pop-ink)}
+.checks li::before{border-color:var(--pop-ink);background:var(--pop-ink)}
+.hero,.page-hero.dark-band{border-bottom:2px solid var(--pop)}
+.lead a:not(.btn):hover,.sub a:not(.btn):not(.more):hover,
+.prose a:hover,.fine a:hover,.ans a:hover,
+.more:hover,.note a:hover,.crumbs a:hover{color:var(--pop-ink)}
+.opt:has(input:checked),.chips label:has(input:checked){border-color:var(--pop-ink);box-shadow:inset 3px 0 0 var(--pop-ink)}
+.chips label:has(input:checked){box-shadow:none;background:rgba(var(--pop-ink-rgb),.08)}
+
+/* Dark bands, CTA band, featured plans, checkout summary: bright pop, charcoal type on buttons */
+.dark-band .eyebrow,
+.dark-band .sec-head .eyebrow,
+.hero.dark-band .checklist .eyebrow,
+.cta-band .eyebrow,
+.page-hero.dark-band .eyebrow{color:var(--pop)}
+.dark-band .dot,.page-hero.dark-band .dot{background:var(--pop)}
+.dark-band .hl,.cta-band .hl{color:var(--pop)}
+.dark-band .stat b{color:var(--pop)}
+.dark-band .trust li::before{color:var(--pop)}
+.dark-band .ticks li::before,.plan.featured .ticks li::before{border-color:var(--pop)}
+.dark-band .card .ticks li::before{border-color:var(--pop-ink)}
+.dark-band .btn-primary,
+.dark-band.ink .btn-primary,
+.cta-band .btn-primary,
+.plan.featured .btn-primary,
+.summary .btn-primary,
+.err-page.dark-band .btn-primary{background:var(--pop);color:var(--on-pop);border-color:var(--pop)}
+.dark-band .btn-primary:hover,
+.dark-band.ink .btn-primary:hover,
+.cta-band .btn-primary:hover,
+.plan.featured .btn-primary:hover,
+.summary .btn-primary:hover,
+.err-page.dark-band .btn-primary:hover{background:var(--pop-hover);color:var(--on-pop);border-color:var(--pop-hover)}
+.dark-band .lead a:not(.btn):hover,.dark-band .more:hover,.dark-band .prose a:not(.btn):hover,.dark-band .note a:hover{color:var(--pop)}
+.hero.dark-band .checks li::before,
+.js .hero.dark-band .checks li::before{border-color:var(--pop);background:var(--pop);animation:none}
+.hero.dark-band .checks li::after,
+.js .hero.dark-band .checks li::after{border-color:var(--on-pop);transform:rotate(45deg) scale(1);animation:none}
+.summary .save{color:var(--pop)}
+
+/* White cards on a dark band, and forms sitting on white, keep the ink accent */
+.dark-band .services .ico svg,
+.dark-band .services .card:hover .ico svg,
+.dark-band .card .ico svg{stroke:var(--pop-ink)}
+.dark-band .services .card .more:hover,.dark-band .card .more:hover,.dark-band .card .fine a:hover{color:var(--pop-ink)}
+.dark-band form.card .btn-primary{background:var(--pop-ink);color:#fff;border-color:var(--pop-ink)}
+.dark-band form.card .btn-primary:hover{background:var(--pop-ink-hover);color:#fff;border-color:var(--pop-ink-hover)}
+
+/* Mobile quote bar stays slate to the bottom edge; only the pill uses the pop accent */
+.sticky-cta{background:var(--navy);border-top:1px solid var(--navy-line)}
+.sticky-cta .btn,
+.sticky-cta .btn-primary,
+.sticky-cta .btn-primary:hover,
+.sticky-cta .btn-primary:focus-visible{background:var(--pop);color:var(--on-pop);border:1px solid var(--pop);box-shadow:none}
+.sticky-cta .btn .arr{color:var(--on-pop)}
+.sticky-cta .btn-primary:hover,
+.sticky-cta .btn-primary:focus-visible{background:var(--pop-hover);border-color:var(--pop-hover);color:var(--on-pop)}
