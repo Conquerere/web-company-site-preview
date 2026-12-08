@@ -3,7 +3,8 @@
    and Section 6 (bundles). Approved by Elijah Roy on 2026-12-01 (t35u, t36u);
    structure per t41u, simplified per t196u/t197u (2026-12-08): two one-time launch
    tiers only, Basic ($750, up to 10 pages) and Pro ($3,000, the big-site tier: more
-   than 10 pages, booking, a store or city pages). The Plus tier is retired. Bundles
+   than 10 pages, a store or city pages). The Plus tier is retired. Elijah (Dec 8, 9:39 AM
+   PT): Basic can add online booking (WEB-BOOK) for $400; Pro includes it. Bundles
    pair a launch with an SEO & Maintenance plan. Monthly plans are not sold
    alone on the page; they are checkout options that turn a package into a bundle.
    Floors and negotiation limits are intentionally NOT in this file.
@@ -14,6 +15,7 @@ window.PRICING = {
     "WEB-BASIC":     { name: "Basic Site",            desc: "Up to 10 pages, service pages, optional blog", line: "web", oneTime: 750 },
     "WEB-PRO":       { name: "Pro Site",              desc: "Big site: 11–25 pages, booking included, store optional", line: "web", oneTime: 3000 },
     "WEB-LOGO":      { name: "Logo & brand kit",      desc: "Colors, fonts, 2 logo concepts", line: "web", oneTime: 350 },
+    "WEB-BOOK":      { name: "Online booking",        desc: "Appointment scheduler set up and tested (add to Basic; included in Pro Site)", line: "web", oneTime: 400 },
     "WEB-STORE":     { name: "Online store add-on",   desc: "Pro Site only: up to 50 products, payments, shipping, tax", line: "web", oneTime: 1000 },
     "CARE-LITE":     { name: "Care Lite",             desc: "Hosting, SSL, backups, updates, uptime checks", line: "web", careFor: "site-only", monthly: 39 },
     "WEB-CARE":      { name: "Care plan",             desc: "Care Lite + 3 small edits a month", line: "web", careFor: "site-only", monthly: 79 },
@@ -48,7 +50,7 @@ window.PRICING = {
       exclusive: [["QR-KIT-S", "QR-KIT-C"], ["QR-MGMT-ESS", "QR-MGMT-PLUS"]],
       items: ["QR-KIT-S", "QR-KIT-C", "QR-MGMT-ESS", "QR-MGMT-PLUS"] },
     { id: "extras", title: "Site extras", note: "optional", mode: "many",
-      items: ["WEB-LOGO", "WEB-STORE"] }
+      items: ["WEB-LOGO", "WEB-BOOK", "WEB-STORE"] }
   ],
   // Section 6 bundles (12-month term): a launch tier + an SEO & Maintenance plan.
   // SEO setup is waived inside every bundle. Care is included in every plan.
@@ -61,7 +63,7 @@ window.PRICING = {
     { id: "BUNDLE-NATIONAL",  name: "National", oneTime: 2850, monthly: 2696, items: ["WEB-PRO", "SEO-NATIONAL"] }
   ],
   // Retired ids that may still arrive in old links or outreach emails.
-  aliases: { "WEB-PLUS": "WEB-BASIC", "WEB-BOOK": "WEB-PRO" },
+  aliases: { "WEB-PLUS": "WEB-BASIC" },
   // Mix & match: any 2 service lines on a 12-month term = 5% off the monthly items
   mixMatch: { lines: 2, monthlyPct: 0.05 }
 };

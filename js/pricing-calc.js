@@ -4,7 +4,8 @@
      list. SEO setup stays waived. No combo discount on top.
    - Every SEO & Maintenance plan includes its care plan, so standalone care
      items are dropped from the price when an SEO plan is selected. Online
-     booking is part of the Pro Site (there is no separate booking add-on).
+     Online booking is a $400 add-on for the Basic Site and is included in
+     the Pro Site, so it is dropped from the price when Pro is selected.
    - Otherwise, a local SEO plan adds SEO setup at list; National Reach adds National Reach setup at list.
    - 2+ service lines on a 12-month term -> 5% off monthly items only
      (rounded on the monthly total). Does not stack with a named bundle.

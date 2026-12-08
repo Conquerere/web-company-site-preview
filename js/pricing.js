@@ -44,7 +44,7 @@
     }
     html += '</fieldset>';
   });
-  html += '<p class="co-more">Something else? Ask Elijah when you request a quote: copywriting, a local SEO audit or a custom build. More than 10 pages, booking, a store or city pages? Pick the Pro Site.</p>';
+  html += '<p class="co-more">Something else? Ask Elijah when you request a quote: copywriting, a local SEO audit or a custom build. More than 10 pages, a store or city pages? Pick the Pro Site. Want customers to book appointments on your Basic site? Add online booking for $400.</p>';
   host.insertAdjacentHTML('afterbegin', html);
 
   var out = {
@@ -77,7 +77,8 @@
   }
 
   function update() {
-    // Care is part of every monthly plan; booking is part of Pro.
+    // Care is part of every monthly plan; booking is part of Pro (Basic can add it for $400).
+    setIncluded('WEB-BOOK', input('WEB-PRO').checked, 'Included');
     var hasPlan = planIds.some(function (id) { return input(id).checked; });
     careIds.forEach(function (id) { setIncluded(id, hasPlan, 'Included'); });
 
