@@ -1,20 +1,20 @@
 /* Pricing data for the pricing page checkout (package cards + extras builder).
    Source of truth: docs/services/SERVICES-CATALOG.md, Section 5 (item_id, list_usd)
    and Section 6 (bundles). Approved by Elijah Roy on 2026-12-01 (t35u, t36u);
-   structure per t41u: three one-time launch tiers (Basic, Plus, Pro) and bundles
-   that pair a launch with an SEO & Maintenance plan. Monthly plans are not sold
+   structure per t41u, simplified per t196u/t197u (2026-12-08): two one-time launch
+   tiers only, Basic ($750, up to 10 pages) and Pro ($3,000, the big-site tier: more
+   than 10 pages, booking, a store or city pages). The Plus tier is retired. Bundles
+   pair a launch with an SEO & Maintenance plan. Monthly plans are not sold
    alone on the page; they are checkout options that turn a package into a bundle.
    Floors and negotiation limits are intentionally NOT in this file.
    Prices exclude applicable Washington sales tax. */
 window.PRICING = {
   currency: "USD",
   items: {
-    "WEB-BASIC":     { name: "Basic Site",            desc: "1–5 pages, about 7 business days", line: "web", oneTime: 1000 },
-    "WEB-PLUS":      { name: "Plus Site",             desc: "Up to 10 pages, blog, service pages", line: "web", oneTime: 1995 },
-    "WEB-PRO":       { name: "Pro Site",              desc: "Up to 25 pages, booking included, store optional", line: "web", oneTime: 4495 },
+    "WEB-BASIC":     { name: "Basic Site",            desc: "Up to 10 pages, service pages, optional blog", line: "web", oneTime: 750 },
+    "WEB-PRO":       { name: "Pro Site",              desc: "Big site: 11–25 pages, booking included, store optional", line: "web", oneTime: 3000 },
     "WEB-LOGO":      { name: "Logo & brand kit",      desc: "Colors, fonts, 2 logo concepts", line: "web", oneTime: 350 },
     "WEB-STORE":     { name: "Online store add-on",   desc: "Pro Site only: up to 50 products, payments, shipping, tax", line: "web", oneTime: 1000 },
-    "WEB-BOOK":      { name: "Online booking",        desc: "Scheduler set up and tested (included in Pro Site)", line: "web", oneTime: 400 },
     "CARE-LITE":     { name: "Care Lite",             desc: "Hosting, SSL, backups, updates, uptime checks", line: "web", careFor: "site-only", monthly: 39 },
     "WEB-CARE":      { name: "Care plan",             desc: "Care Lite + 3 small edits a month", line: "web", careFor: "site-only", monthly: 79 },
     "WEB-CARE-PLUS": { name: "Care plan Plus",        desc: "Unlimited small edits, 2 GBP posts a month", line: "web", careFor: "site-only", monthly: 149 },
@@ -36,7 +36,7 @@ window.PRICING = {
   // monthly plan that matches a bundle prices it as the bundle (see pricing-calc.js).
   checkout: [
     { id: "package", title: "Package", note: "pick one", mode: "radio", name: "package",
-      items: ["WEB-BASIC", "WEB-PLUS", "WEB-PRO"] },
+      items: ["WEB-BASIC", "WEB-PRO"] },
     { id: "plan", title: "Monthly SEO & Maintenance", note: "optional, includes site care", mode: "many",
       exclusive: [["SEO-BASICS", "SEO-GROW", "SEO-DOM", "SEO-NATIONAL"]],
       items: ["SEO-BASICS", "SEO-GROW", "SEO-DOM", "SEO-NATIONAL"],
@@ -48,18 +48,20 @@ window.PRICING = {
       exclusive: [["QR-KIT-S", "QR-KIT-C"], ["QR-MGMT-ESS", "QR-MGMT-PLUS"]],
       items: ["QR-KIT-S", "QR-KIT-C", "QR-MGMT-ESS", "QR-MGMT-PLUS"] },
     { id: "extras", title: "Site extras", note: "optional", mode: "many",
-      items: ["WEB-LOGO", "WEB-BOOK", "WEB-STORE"] }
+      items: ["WEB-LOGO", "WEB-STORE"] }
   ],
   // Section 6 bundles (12-month term): a launch tier + an SEO & Maintenance plan.
   // SEO setup is waived inside every bundle. Care is included in every plan.
   // One-time = launch price less about 5% (to the nearest $5); monthly = plan price less 7/8/10/10%.
   // Review QR kits and management are add-ons, priced at list on top of a bundle.
   bundles: [
-    { id: "BUNDLE-START",     name: "Start",    oneTime: 950,  monthly: 321,  items: ["WEB-BASIC", "SEO-BASICS"] },
-    { id: "BUNDLE-GROW",      name: "Grow",     oneTime: 1895, monthly: 731,  items: ["WEB-PLUS", "SEO-GROW"] },
-    { id: "BUNDLE-DOMINATE",  name: "Dominate", oneTime: 4270, monthly: 1346, items: ["WEB-PRO", "SEO-DOM"] },
-    { id: "BUNDLE-NATIONAL",  name: "National", oneTime: 4270, monthly: 2696, items: ["WEB-PRO", "SEO-NATIONAL"] }
+    { id: "BUNDLE-START",     name: "Start",    oneTime: 715,  monthly: 321,  items: ["WEB-BASIC", "SEO-BASICS"] },
+    { id: "BUNDLE-GROW",      name: "Grow",     oneTime: 715,  monthly: 731,  items: ["WEB-BASIC", "SEO-GROW"] },
+    { id: "BUNDLE-DOMINATE",  name: "Dominate", oneTime: 2850, monthly: 1346, items: ["WEB-PRO", "SEO-DOM"] },
+    { id: "BUNDLE-NATIONAL",  name: "National", oneTime: 2850, monthly: 2696, items: ["WEB-PRO", "SEO-NATIONAL"] }
   ],
+  // Retired ids that may still arrive in old links or outreach emails.
+  aliases: { "WEB-PLUS": "WEB-BASIC", "WEB-BOOK": "WEB-PRO" },
   // Mix & match: any 2 service lines on a 12-month term = 5% off the monthly items
   mixMatch: { lines: 2, monthlyPct: 0.05 }
 };

@@ -1,6 +1,6 @@
-/* Pricing page: three package cards + one checkout-style builder.
+/* Pricing page: two package cards (Basic, Pro) + one checkout-style builder.
    Data: js/pricing-data.js (window.PRICING.checkout), math: js/pricing-calc.js.
-   Deep links: /pricing/?bundle=BUNDLE-GROW#checkout or /pricing/?package=WEB-PLUS,SEO-GROW#checkout
+   Deep links: /pricing/?bundle=BUNDLE-GROW#checkout or /pricing/?package=WEB-BASIC,SEO-GROW#checkout
    preselect the checkout. The summary's CTA links to /contact/?package=<ids>, which
    js/contact.js reads to prefill the quote form. */
 (function () {
@@ -31,7 +31,7 @@
   P.checkout.forEach(function (g, gi) {
     html += '<fieldset class="co-group" id="co-' + g.id + '"><legend><span class="co-step">' + (gi + 1) + '</span>' + g.title + ' <small>' + g.note + '</small></legend>';
     g.items.forEach(function (id) {
-      html += row(g.mode === 'radio' ? 'radio' : 'checkbox', g.mode === 'radio' ? g.name : 'x-' + g.id, id, P.items[id], g.mode === 'radio' && id === 'WEB-PLUS');
+      html += row(g.mode === 'radio' ? 'radio' : 'checkbox', g.mode === 'radio' ? g.name : 'x-' + g.id, id, P.items[id], g.mode === 'radio' && id === 'WEB-BASIC');
     });
     if (g.autoAdd || g.autoAddByItem) {
       var bits = [];
@@ -44,7 +44,7 @@
     }
     html += '</fieldset>';
   });
-  html += '<p class="co-more">Something else? Ask Elijah when you request a quote: extra pages, copywriting, a local SEO audit or a custom build.</p>';
+  html += '<p class="co-more">Something else? Ask Elijah when you request a quote: copywriting, a local SEO audit or a custom build. More than 10 pages, booking, a store or city pages? Pick the Pro Site.</p>';
   host.insertAdjacentHTML('afterbegin', html);
 
   var out = {
@@ -72,7 +72,7 @@
   }
   function setSelection(ids) {
     host.querySelectorAll('input').forEach(function (i) { i.checked = ids.indexOf(i.value) !== -1; });
-    if (!host.querySelector('input[name="package"]:checked')) input('WEB-PLUS').checked = true;
+    if (!host.querySelector('input[name="package"]:checked')) input('WEB-BASIC').checked = true;
     update();
   }
 
@@ -80,7 +80,6 @@
     // Care is part of every monthly plan; booking is part of Pro.
     var hasPlan = planIds.some(function (id) { return input(id).checked; });
     careIds.forEach(function (id) { setIncluded(id, hasPlan, 'Included'); });
-    setIncluded('WEB-BOOK', input('WEB-PRO').checked, 'Included');
 
     var ids = selected();
     var q = C.quote(P, ids);
@@ -139,11 +138,11 @@
     });
   });
 
-  // Deep links: ?bundle=BUNDLE-GROW or ?package=WEB-PLUS,SEO-GROW
+  // Deep links: ?bundle=BUNDLE-GROW or ?package=WEB-BASIC,SEO-GROW (retired ids map via P.aliases)
   var qs = new URLSearchParams(location.search);
   var bid = qs.get('bundle'), pk = qs.get('package');
   var bun = bid && P.bundles.filter(function (x) { return x.id === bid; })[0];
   if (bun) setSelection(bun.items);
-  else if (pk) setSelection(pk.split(',').filter(function (id) { return P.items[id]; }));
+  else if (pk) setSelection(pk.split(',').map(function (id) { return (P.aliases || {})[id] || id; }).filter(function (id) { return P.items[id]; }));
   else update();
 })();

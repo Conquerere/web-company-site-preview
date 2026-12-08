@@ -50,6 +50,7 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
 .price-groups{margin-top:.5rem}
 .price-group[hidden]{display:none}
 .plans.four{grid-template-columns:repeat(4,1fr)}
+.plans.two{grid-template-columns:repeat(2,1fr);max-width:880px;margin-inline:auto}
 .plan .tagline{font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .plan .from{font:600 .78rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .group-title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin:2.75rem 0 1.25rem}
@@ -123,7 +124,7 @@ input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto;w
   .three,.values{grid-template-columns:1fr 1fr}
 }
 @media (max-width:700px){
-  .three,.values,.fit,.form-row,.plans.four{grid-template-columns:1fr}
+  .three,.values,.fit,.form-row,.plans.four,.plans.two{grid-template-columns:1fr}
   .opt{grid-template-columns:auto 1fr}
   .opt-price{grid-column:2;text-align:left}
   .bundle-table{font-size:.9rem}

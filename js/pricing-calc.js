@@ -3,8 +3,8 @@
    - A selection that contains a named bundle is priced as bundle + extras at
      list. SEO setup stays waived. No combo discount on top.
    - Every SEO & Maintenance plan includes its care plan, so standalone care
-     items are dropped from the price when an SEO plan is selected. Pro Site
-     includes online booking, so the booking add-on is dropped with Pro.
+     items are dropped from the price when an SEO plan is selected. Online
+     booking is part of the Pro Site (there is no separate booking add-on).
    - Otherwise, a local SEO plan adds SEO setup at list; National Reach adds National Reach setup at list.
    - 2+ service lines on a 12-month term -> 5% off monthly items only
      (rounded on the monthly total). Does not stack with a named bundle.

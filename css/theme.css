@@ -1,39 +1,41 @@
-/* Inland Web & SEO theme: Slate darker with a brass accent. Loaded LAST on every page.
-   Base is white, slate (#2B3A4A) and charcoal (#22262B). Brass is the pop accent:
-   #D4A24C on dark bands, #8A6214 (ink) on light surfaces. Logo badge, ticker, footer
-   and the mobile quote bar stay slate/charcoal. The quote bar stays slate to the
-   bottom edge (no gold or light fill); only its pill uses the brass pop. */
+/* Inland Web & SEO theme: Heritage Navy with Ink Charcoal's near-black and amber.
+   Loaded LAST on every page. Main dark bands, badge and the mobile quote bar stay
+   heritage navy (#1A2A44). Deeper surfaces (checklist card, ink sections, ticker,
+   footer) use Ink's near-black (#121619 / #212932) so the black reads clearly against
+   the navy. Amber is the pop accent: #F0AC38 on dark bands, #8A5600 (ink) on light
+   surfaces, including primary buttons on white. The quote bar stays navy to the
+   bottom edge (no gold or light fill); only its pill uses the amber pop. */
 
 @font-face{font-family:"Instrument Serif";src:url("../fonts/instrument-serif.woff2") format("woff2");font-style:normal;font-weight:400;font-display:block}
 @font-face{font-family:"Instrument Serif";src:url("../fonts/instrument-serif-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:block}
 @font-face{font-family:"Instrument Sans";src:url("../fonts/instrument-sans.woff2") format("woff2-variations");font-style:normal;font-weight:400 700;font-display:block}
 
 :root{
-  --navy:#2B3A4A; --navy-rgb:43, 58, 74;
-  --navy-2:#3A4C60; --navy-line:#566A80;
-  --navy-text:#2B3A4A; --navy-text-rgb:43, 58, 74;
-  --navy-3:#465A70; --navy-line-hover:#74889D;
-  --on-dark-muted:#C6CFD9; --on-dark-signal:#D8E0E9; --on-dark-signal-rgb:216, 224, 233;
-  --mist:#EFF2F5;
-  --black:#22262B; --black-rgb:34, 38, 43;
-  --black-2:#2C3036; --black-line:#3E434A;
+  --navy:#1A2A44; --navy-rgb:26, 42, 68;
+  --navy-2:#283D5E; --navy-line:#445B80;
+  --navy-text:#1A2A44; --navy-text-rgb:26, 42, 68;
+  --navy-3:#324A70; --navy-line-hover:#667FA6;
+  --on-dark-muted:#C3CEDF; --on-dark-signal:#DAE2EE; --on-dark-signal-rgb:218, 226, 238;
+  --mist:#EDF1F7;
+  --black:#121619; --black-rgb:18, 22, 25;
+  --black-2:#212932; --black-line:#30363C;
 
   --ink:#FFFFFF; --ink-rgb:255, 255, 255;
-  --surface:#F4F6F8; --surface-rgb:244, 246, 248; --surface2:#E6EAEE;
-  --line:rgba(43,58,74,.14); --line-hover:rgba(43,58,74,.32); --field-line:#6E7681;
-  --text:#22262B; --text-rgb:34, 38, 43; --muted:#4F5762;
-  --accent:#2B3A4A; --accent-rgb:43, 58, 74; --accent-dim:#8A98A8; --accent-hover:#3A4C60;
+  --surface:#F4F6FA; --surface-rgb:244, 246, 250; --surface2:#E4E9F1;
+  --line:rgba(26, 42, 68,.14); --line-hover:rgba(26, 42, 68,.32); --field-line:#69768B;
+  --text:#121619; --text-rgb:18, 22, 25; --muted:#4A5568;
+  --accent:#1A2A44; --accent-rgb:26, 42, 68; --accent-dim:#667FA6; --accent-hover:#283D5E;
   --on-accent:#FFFFFF;
-  --wood-soft:#CBD3DC; --wood-soft-rgb:203, 211, 220;
-  --highlight:#2B3A4A;
+  --wood-soft:#E4E9F1; --wood-soft-rgb:228, 233, 241;
+  --highlight:#1A2A44;
   --link:var(--navy-text); --link-hover:var(--navy);
   --secondary:var(--navy-text); --secondary-rgb:var(--navy-text-rgb);
   --signal:var(--navy-text); --signal-rgb:var(--navy-text-rgb);
-  --hl-from:#2B3A4A; --hl-to:#22262B;
+  --hl-from:#1A2A44; --hl-to:#121619;
   --err:#9B1C1C;
   --grid-dot:rgba(var(--navy-rgb),.08);
   --badge-bg:var(--navy); --badge-fg:#FFFFFF;
-  --shadow:0 16px 40px -24px rgba(43,58,74,.28);
+  --shadow:0 16px 40px -24px rgba(26, 42, 68,.30);
   --font:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:var(--font);
   --serif:"Instrument Serif","Palatino Linotype",Palatino,"Times New Roman",serif;
@@ -109,7 +111,7 @@ body.lock .site-header::before{background:#fff}
 .nav ul a{color:var(--muted)}
 .nav ul a:hover,.nav ul a.active,.nav ul a[aria-current=page],.nav ul a[aria-current=true]{color:var(--text)}
 .nav ul a::after{background:var(--navy-text)}
-.nav .sub-nav{background:#fff;box-shadow:0 24px 50px -24px rgba(43,58,74,.35)}
+.nav .sub-nav{background:#fff;box-shadow:0 24px 50px -24px rgba(26, 42, 68,.35)}
 .nav .sub-nav a:hover,.nav .sub-nav a:focus-visible{background:var(--surface);color:var(--link)}
 .menu-btn{background:#fff;border-color:var(--line-hover)}
 .progress{background:var(--navy)}
@@ -136,7 +138,7 @@ body.lock .site-header::before{background:#fff}
 
 /* Cards: white with a cool navy hairline */
 .card{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
-.card:hover,.card.spot:hover,.tile:hover{background:#fff;border-color:rgba(var(--accent-rgb),.4);box-shadow:0 22px 44px -26px rgba(43,58,74,.4);animation:none;transform:translateY(-3px)}
+.card:hover,.card.spot:hover,.tile:hover{background:#fff;border-color:rgba(var(--accent-rgb),.4);box-shadow:0 22px 44px -26px rgba(26, 42, 68,.4);animation:none;transform:translateY(-3px)}
 .spot::before{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(var(--navy-rgb),.10),transparent 60%)}
 .alt{background:var(--surface)}
 .ico,.card:hover .ico{background:rgba(var(--navy-rgb),.08);border-color:rgba(var(--navy-rgb),.18)}
@@ -323,7 +325,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
 .dark-band .contact-list a:hover{color:var(--on-dark-signal)}
 
 /* ---- Sitewide darker hints (inner pages) ----------------------------------------------
-   Every page hero is a slate band; one or two mid-page sections per page flip to slate or
+   Every page hero is a navy band; one or two mid-page sections per page flip to navy or
    charcoal ("ink") so the page alternates dark / light / dark. Checkout, packages, FAQs and
    tables stay on the light surface so their tested contrast does not change. */
 .page-hero.dark-band{border-bottom:0}
@@ -355,15 +357,15 @@ input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
 .err-page.dark-band .btn-primary{background:#fff;color:var(--navy);border-color:#fff}
 .dark-band .card .more,.dark-band .card .fine a,.dark-band .card .more:hover{color:var(--navy-text)}
 
-/* ---- Brass accent, sitewide -----------------------------------------------------------------
-   Pop #D4A24C on slate and charcoal bands (5.0:1+). Ink #8A6214 on white and mist (5.0:1+).
+/* ---- Amber accent, sitewide -----------------------------------------------------------------
+   Pop #F0AC38 on dark bands. Ink #8A5600 on white and mist.
    Used with restraint: primary CTAs, eyebrow kickers, italic highlights, icons, ticks,
-   stat numbers and link hover. The sticky quote bar stays slate to the bottom edge
+   stat numbers and link hover. The sticky quote bar stays navy to the bottom edge
    (no gold or light fill); only the pill uses the pop accent. */
 :root{
-  --pop:#D4A24C; --pop-rgb:212, 162, 76; --pop-hover:#E0B056;
-  --pop-ink:#8A6214; --pop-ink-rgb:138, 98, 20; --pop-ink-hover:#7A5610;
-  --on-pop:#22262B;
+  --pop:#F0AC38; --pop-rgb:240, 172, 56; --pop-hover:#F6BA55;
+  --pop-ink:#8A5600; --pop-ink-rgb:138, 86, 0; --pop-ink-hover:#784A00;
+  --on-pop:#121619;
 }
 .btn-primary{background:var(--pop-ink);color:#fff;border-color:var(--pop-ink)}
 .btn-primary:hover{background:var(--pop-ink-hover);border-color:var(--pop-ink-hover);color:#fff;box-shadow:0 10px 24px -14px rgba(var(--pop-ink-rgb),.55)}
@@ -421,7 +423,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
 .dark-band form.card .btn-primary{background:var(--pop-ink);color:#fff;border-color:var(--pop-ink)}
 .dark-band form.card .btn-primary:hover{background:var(--pop-ink-hover);color:#fff;border-color:var(--pop-ink-hover)}
 
-/* Mobile quote bar stays slate to the bottom edge; only the pill uses the pop accent */
+/* Mobile quote bar stays navy to the bottom edge; only the pill uses the pop accent */
 .sticky-cta{background:var(--navy);border-top:1px solid var(--navy-line)}
 .sticky-cta .btn,
 .sticky-cta .btn-primary,
@@ -430,3 +432,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
 .sticky-cta .btn .arr{color:var(--on-pop)}
 .sticky-cta .btn-primary:hover,
 .sticky-cta .btn-primary:focus-visible{background:var(--pop-hover);border-color:var(--pop-hover);color:var(--on-pop)}
+
+/* Hybrid: amber (ink) buttons on light surfaces, like Ink Charcoal. Navy is reserved
+   for dark bands, the badge and the quote bar. Keep the 3px amber rule under heroes. */
+.hero,.page-hero.dark-band{border-bottom:3px solid var(--pop)}

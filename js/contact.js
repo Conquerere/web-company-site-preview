@@ -20,7 +20,7 @@
   if (pkg) {
     var label = pkg;
     if (P) {
-      var parts = pkg.split(',');
+      var parts = pkg.split(',').map(function (id) { return (P.aliases || {})[id] || id; });
       var bun = P.bundles.filter(function (b) { return parts.indexOf(b.id) !== -1; })[0];
       var names = [];
       if (bun) { check('bundle'); names.push(bun.name + ' bundle'); }
