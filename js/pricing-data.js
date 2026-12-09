@@ -22,7 +22,7 @@ window.PRICING = {
     "WEB-CARE-PLUS": { name: "Care plan Plus",        desc: "Unlimited small edits, 2 GBP posts a month", line: "web", careFor: "site-only", monthly: 149 },
     "SEO-SETUP":     { name: "SEO setup",             desc: "GBP setup/cleanup, Analytics, Search Console, citations", line: "seo", oneTime: 300 },
     "SEO-NATIONAL-SETUP": { name: "National Reach setup", desc: "National keyword research, technical SEO audit, 90-day content plan", line: "seo", oneTime: 995 },
-    "SEO-BASICS":    { name: "Local Basics",          desc: "Care Lite included, 10 tracked keywords", line: "seo", careIncluded: "Care Lite", monthly: 345 },
+    "SEO-BASICS":    { name: "Local Basics",          desc: "Care Lite included, 10 tracked keywords", line: "seo", careIncluded: "Care Lite", monthly: 495 },
     "SEO-GROW":      { name: "Local Growth",          desc: "Care plan included, 2 new pages a month, 25 keywords", line: "seo", careIncluded: "Care plan", monthly: 795 },
     "SEO-DOM":       { name: "Local Dominate",        desc: "Care plan Plus included, 4 new pages a month, 50 keywords", line: "seo", careIncluded: "Care plan Plus", monthly: 1495 },
     "SEO-NATIONAL":  { name: "National Reach",        desc: "Care plan Plus included, US nationwide keywords, digital PR", line: "seo", careIncluded: "Care plan Plus", monthly: 2995 },
@@ -57,7 +57,7 @@ window.PRICING = {
   // One-time = launch price less about 5% (to the nearest $5); monthly = plan price less 7/8/10/10%.
   // Review QR kits and management are add-ons, priced at list on top of a bundle.
   bundles: [
-    { id: "BUNDLE-START",     name: "Start",    oneTime: 715,  monthly: 321,  items: ["WEB-BASIC", "SEO-BASICS"] },
+    { id: "BUNDLE-START",     name: "Start",    oneTime: 715,  monthly: 460,  items: ["WEB-BASIC", "SEO-BASICS"] },
     { id: "BUNDLE-GROW",      name: "Grow",     oneTime: 715,  monthly: 731,  items: ["WEB-BASIC", "SEO-GROW"] },
     { id: "BUNDLE-DOMINATE",  name: "Dominate", oneTime: 2850, monthly: 1346, items: ["WEB-PRO", "SEO-DOM"] },
     { id: "BUNDLE-NATIONAL",  name: "National", oneTime: 2850, monthly: 2696, items: ["WEB-PRO", "SEO-NATIONAL"] }
