@@ -50,7 +50,7 @@
   var out = {
     lines: $('sum-lines'), once: $('sum-once'), monthly: $('sum-monthly'), year: $('sum-year'),
     list: $('sum-list'), save: $('sum-save'), deal: $('sum-deal'), hint: $('sum-hint'),
-    cta: $('builder-cta'), apply: $('sum-apply')
+    cta: $('builder-cta'), apply: $('sum-apply'), buy: $('builder-buy'), buyLink: $('builder-buy-link')
   };
   var planIds = P.checkout.filter(function (g) { return g.id === 'plan'; })[0].items;
   var careIds = P.checkout.filter(function (g) { return g.id === 'care'; })[0].items;
@@ -58,6 +58,11 @@
   P.checkout.forEach(function (g) { (g.exclusive || []).forEach(function (s) { exclusive.push(s); }); });
 
   function input(id) { return $('opt-' + id); }
+  var DEPOSITS = {
+    'WEB-BASIC': { url: 'https://buy.stripe.com/6oU00ifNL6B657p1Hm2kw00', label: '$375' },
+    'WEB-BASIC,WEB-BOOK': { url: 'https://buy.stripe.com/cNifZg5979NibvN2Lq2kw01', label: '$575' },
+    'WEB-PRO': { url: 'https://buy.stripe.com/00w14m9pn3oUdDVgCg2kw02', label: '$1,500' }
+  };
   function selected() {
     var ids = [];
     host.querySelectorAll('input:checked').forEach(function (i) { if (i.value && !i.disabled) ids.push(i.value); });
@@ -108,6 +113,14 @@
 
     var pkg = q.bundle ? [q.bundle.id].concat(q.extras || []).join(',') : ids.join(',');
     out.cta.href = out.cta.getAttribute('data-base') + '?package=' + encodeURIComponent(pkg);
+    // Buy-now: show a Stripe deposit link only when the pick maps exactly to one link
+    // (Basic, Basic + booking, or Pro alone). Everything else stays on the quote path.
+    if (out.buy && out.buyLink) {
+      var pick = ids.filter(function (id) { return !(id === 'WEB-BOOK' && ids.indexOf('WEB-PRO') !== -1); }).slice().sort().join(',');
+      var dep = DEPOSITS[pick];
+      out.buy.hidden = !dep;
+      if (dep) { out.buyLink.href = dep.url; out.buyLink.textContent = 'Pay the 50% deposit online, ' + dep.label; }
+    }
   }
 
   host.addEventListener('change', function (e) {

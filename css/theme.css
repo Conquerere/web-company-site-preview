@@ -445,3 +445,17 @@ input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
   .site-header .brand .logo{height:48px;width:48px}
   .site-footer .brand .logo{height:96px;width:96px}
 }
+
+/* Buy-now (Stripe) links: secondary to the free consultation / quote buttons. */
+.buy-now{margin:0;font-size:.88rem;line-height:1.5;color:var(--muted);text-align:center}
+.buy-now.buy-left{text-align:left;margin-top:.75rem}
+.buy-now a{color:var(--link);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;display:inline-block;padding:.2rem 0}
+.buy-now a:hover{text-decoration-thickness:2px;color:var(--link-hover)}
+.plan.featured .buy-now,.summary .buy-now{color:var(--on-dark-muted)}
+.plan.featured .buy-now a,.summary .buy-now a,.plan.featured .buy-now a:hover,.summary .buy-now a:hover{color:#fff}
+.summary .buy-now{margin-top:.6rem}
+.plans+.fine+.fine.buy-note{margin-top:.6rem;text-align:center}
+.prose ol{list-style:decimal;margin:1rem 0 0;padding-left:1.4rem;color:var(--muted)}
+.prose ol li+li{margin-top:.65rem}
+.prose ol li::marker{color:var(--accent);font-weight:700}
+.prose h3+ol{margin-top:.6rem}

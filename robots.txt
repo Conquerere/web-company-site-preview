@@ -1,6 +1,3 @@
-# STAGING: crawling disallowed until the real domain is live.
-# Set "live": true in site.config.json and run scripts/rebrand.py --go-live to open it.
+# Preview copy. The live site is https://inlandwebandseo.com/
 User-agent: *
 Disallow: /
-
-Sitemap: https://inlandwebandseo.com/sitemap.xml
