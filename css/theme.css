@@ -436,3 +436,12 @@ input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
 /* Hybrid: amber (ink) buttons on light surfaces, like Ink Charcoal. Navy is reserved
    for dark bands, the badge and the quote bar. Keep the 3px amber rule under heroes. */
 .hero,.page-hero.dark-band{border-bottom:3px solid var(--pop)}
+
+/* Seal 5A logo (Elijah, Dec 9). Header: full seal, light (navy) variant on the white header.
+   Footer: full seal, dark (white) variant on the black footer. */
+.site-header .brand .logo{height:52px;width:52px}
+.site-footer .brand .logo{height:104px;width:104px}
+@media (max-width:860px){
+  .site-header .brand .logo{height:48px;width:48px}
+  .site-footer .brand .logo{height:96px;width:96px}
+}
